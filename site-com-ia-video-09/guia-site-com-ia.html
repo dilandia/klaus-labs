@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site com I.A. · Guia da aula</title>
+<meta name="description" content="Passo a passo da aula: do @ do Instagram ao site profissional pronto, otimizado e publicado como prévia na Hostinger, com o Claude Code.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Mesmo visual dos guias Klaus Labs: bancada escura, passos numerados, comandos em vidro carvão. */
+:root{
+  --bg:#0F1012; --panel:#1B1D21; --line:#2A2D33; --fg:#EFE9DF; --muted:#8C929B;
+  --brasa:#E8641C; --ambar:#F5A04A; --ok:#5FB37A; --code-bg:#141518;
+  --display:"Archivo","Arial Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#EFE9DF; --panel:#F8F4EC; --line:#D9D1C4; --fg:#1B1D21; --muted:#5C6168;
+  --brasa:#C9500F; --ambar:#A8620F; --ok:#2F7D4A; --code-bg:#1B1D21; color-scheme:light } }
+:root[data-theme="light"]{
+  --bg:#EFE9DF; --panel:#F8F4EC; --line:#D9D1C4; --fg:#1B1D21; --muted:#5C6168;
+  --brasa:#C9500F; --ambar:#A8620F; --ok:#2F7D4A; --code-bg:#1B1D21; color-scheme:light }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;overflow-x:hidden}
+.wrap{max-width:820px;margin:0 auto}
+a{color:var(--brasa);overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+
+header{padding-block:48px 28px;display:grid;gap:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:600 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kl{width:44px;height:44px;flex:none;border:2px solid var(--brasa);position:relative;display:grid;place-items:center;
+  font:900 18px/1 var(--display);font-stretch:125%;color:var(--fg)}
+.kl small{position:absolute;top:3px;right:4px;font:600 8px/1 var(--mono);color:var(--brasa)}
+h1{font:850 clamp(32px,7vw,58px)/1.02 var(--display);font-stretch:125%;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brasa)}
+.lede{color:var(--muted);max-width:62ch;margin:0;font-size:17px}
+.progress{display:flex;align-items:center;gap:12px;font:600 13px/1 var(--mono);color:var(--muted)}
+.bar{flex:1;max-width:260px;height:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brasa);transition:width .3s}
+
+.warn{margin-top:28px;display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--ambar);background:var(--panel)}
+.warn b{display:flex;align-items:center;gap:8px;font:600 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ambar)}
+.warn p{margin:0}
+.warn ul{margin:0;padding-left:20px;display:grid;gap:4px}
+
+h2{font:850 26px/1.1 var(--display);font-stretch:118%;margin:56px 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px}
+
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.step.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.num{font:850 30px/1 var(--display);font-stretch:125%;color:var(--brasa);min-width:44px}
+.step.done .num{color:var(--ok)}
+.body{min-width:0;display:grid;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.head h3{margin:0;font:700 19px/1.3 var(--body);min-width:0}
+label.check{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--mono);color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap;min-height:44px}
+label.check input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+.body p,.body ul,.body ol{margin:0}
+.body ul,.body ol{padding-left:20px;display:grid;gap:4px}
+.path{font:600 14px/1.4 var(--mono);color:var(--fg);background:color-mix(in srgb,var(--brasa) 14%,transparent);padding:1px 6px}
+code.i{font:14px var(--mono);background:var(--code-bg);color:#EFE9DF;padding:1px 6px;overflow-wrap:anywhere}
+
+.code{position:relative;background:var(--code-bg);border:1px solid var(--line);min-width:0}
+.code pre{margin:0;padding:16px;padding-right:104px;overflow:auto;max-height:340px;font:13px/1.55 var(--mono);color:#EFE9DF;white-space:pre}
+.code.wrap-text pre{white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:14px;line-height:1.6}
+.copy{position:absolute;top:8px;right:8px;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  background:var(--brasa);color:#0F1012;border:0;padding:10px 12px;min-height:36px;cursor:pointer}
+.copy:hover{filter:brightness(1.1)}
+.copy.ok{background:var(--ok)}
+.meta{font:12px/1.5 var(--mono);color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid var(--line);background:var(--code-bg);color:#EFE9DF;text-decoration:none;font:600 14px/1.2 var(--body)}
+.btn:hover{border-color:var(--brasa)}
+.btn.main{background:var(--brasa);border-color:var(--brasa);color:#0F1012}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
+td:first-child{font:13px/1.5 var(--mono);color:var(--ambar);width:38%;word-break:break-word}
+tr:last-child td{border-bottom:0}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px/1.4 var(--mono);color:var(--muted)}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);font:12px var(--mono);padding:10px 12px;min-height:40px;cursor:pointer}
+@media (max-width:520px){ .step{grid-template-columns:minmax(0,1fr);padding:16px} .num{font-size:24px} .code pre{padding-right:16px;padding-top:52px} }
+@media (prefers-reduced-motion:reduce){ .bar i{transition:none} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <div class="brand"><span class="kl">KL<small>01</small></span>Klaus Labs · Aula site com I.A.</div>
+  <h1>Do @ do Instagram ao <em>site pronto no ar</em></h1>
+  <p class="lede">O passo a passo da aula, na ordem em que foi feito. Você instala o pacote de skills no Claude Code, manda o @ do cliente e o agente pesquisa, monta o site com as fotos reais, otimiza e publica uma prévia para você mostrar ao cliente.</p>
+  <div class="progress"><span id="count">0 de 10</span><div class="bar"><i id="fill"></i></div></div>
+</header>
+
+<div class="warn">
+  <b><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Antes de começar</b>
+  <ul>
+    <li>A prévia é para <b>mostrar</b> ao cliente: fica com <code class="i">noindex</code> (fora do Google) e com o WhatsApp travado.</li>
+    <li>As fotos são do Instagram do cliente. <b>Antes de publicar no domínio dele, peça autorização</b> para usar as fotos.</li>
+    <li>O token da Apify vai no arquivo <code class="i">.env</code>, nunca no chat nem em print.</li>
+  </ul>
+</div>
+
+<h2>Passo a passo</h2>
+<p class="sub">Marque cada passo ao terminar. O progresso fica salvo neste navegador.</p>
+
+<ol class="steps">
+  <li class="step" data-id="s1"><div class="num">1</div><div class="body">
+    <div class="head"><h3>Instale o que o pacote precisa</h3><label class="check"><input type="checkbox" id="c-s1"> feito</label></div>
+    <ul>
+      <li><b>Claude Code</b>: o aplicativo do Claude no computador ou o terminal. <a href="https://claude.com/claude-code" target="_blank" rel="noopener">claude.com/claude-code</a></li>
+      <li><b>Node.js 18 ou maior</b>: <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a></li>
+      <li><b>ffmpeg</b>: mede as cores do logo e prepara os vídeos dos reels.</li>
+    </ul>
+    <p>Windows (PowerShell):</p>
+    <div class="code"><button class="copy" type="button" data-target="ffw">Copiar</button><pre id="ffw">winget install ffmpeg</pre></div>
+    <p>Mac:</p>
+    <div class="code"><button class="copy" type="button" data-target="ffm">Copiar</button><pre id="ffm">brew install ffmpeg</pre></div>
+    <p class="meta">Na aula foi usado o Opus. Modelo mais forte entrega um site mais elaborado, mas as skills seguram o padrão em qualquer um.</p>
+  </div></li>
+
+  <li class="step" data-id="s2"><div class="num">2</div><div class="body">
+    <div class="head"><h3>Pegue o pacote de skills</h3><label class="check"><input type="checkbox" id="c-s2"> feito</label></div>
+    <p>Está tudo na pasta do GitHub: as 4 skills (<b>site-do-cliente</b>, <b>site-premium</b>, <b>site-cinematico</b> e o bônus <b>site-otimizado</b>), o modelo do <code class="i">.env</code> e o passo a passo do deploy.</p>
+    <div class="links">
+      <a class="btn main" href="https://github.com/dilandia/klaus-labs/tree/main/site-com-ia-video-09" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Abrir a pasta no GitHub</a>
+      <a class="btn" href="https://github.com/dilandia/klaus-labs/archive/refs/heads/main.zip" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Baixar o zip</a>
+    </div>
+    <p>Baixou o zip? Descompacte e use só a pasta <span class="path">site-com-ia-video-09</span>. Prefere o terminal:</p>
+    <div class="code"><button class="copy" type="button" data-target="git">Copiar</button><pre id="git">git clone --depth 1 --filter=blob:none --sparse https://github.com/dilandia/klaus-labs.git
+cd klaus-labs
+git sparse-checkout set site-com-ia-video-09</pre></div>
+  </div></li>
+
+  <li class="step" data-id="s3"><div class="num">3</div><div class="body">
+    <div class="head"><h3>Abra a pasta no Claude Code e mande instalar</h3><label class="check"><input type="checkbox" id="c-s3"> feito</label></div>
+    <p>Abra o Claude Code com a pasta do pacote selecionada e mande (troque o caminho pelo da sua pasta):</p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="p-inst">Copiar</button><pre id="p-inst">Instale esse pacote de skills e aprenda com tudo que está nessa pasta. Vamos fazer um site para um cliente demonstrativo: C:\caminho\da\pasta\site-com-ia-video-09</pre></div>
+    <p><b>Sem baixar nada:</b> mande o link e o agente baixa sozinho.</p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="p-link">Copiar</button><pre id="p-link">Instale como skills os arquivos deste link: https://raw.githubusercontent.com/dilandia/klaus-labs/main/site-com-ia-video-09/LEIA-ME.md</pre></div>
+    <p>Ele pede permissão para instalar: permita. No fim ele confere o que já tem no computador e diz o que falta (normalmente o token da Apify e o plugin do passo 4).</p>
+    <p>Terminou? Feche a sessão com <code class="i">/exit</code>, abra uma nova já na pasta e digite <code class="i">/skills</code>: as 4 skills precisam aparecer.</p>
+  </div></li>
+
+  <li class="step" data-id="s4"><div class="num">4</div><div class="body">
+    <div class="head"><h3>Instale o plugin frontend-design</h3><label class="check"><input type="checkbox" id="c-s4"> feito</label></div>
+    <p>É o plugin oficial da Anthropic que deixa o visual menos "cara de template". Digite no Claude Code, escolha <b>frontend-design</b> e clique em <b>Adicionar</b>:</p>
+    <div class="code"><button class="copy" type="button" data-target="fd">Copiar</button><pre id="fd">/plugin install frontend-design@claude-plugins-official</pre></div>
+  </div></li>
+
+  <li class="step" data-id="s5"><div class="num">5</div><div class="body">
+    <div class="head"><h3>Crie a conta na Apify e cole o token no .env</h3><label class="check"><input type="checkbox" id="c-s5"> feito</label></div>
+    <p>A Apify é o que deixa o agente ler o Instagram público do cliente (e Google Maps) sem login. A conta grátis vem com um crédito mensal que dá para bastante coisa.</p>
+    <ol>
+      <li>Entre em <a href="https://apify.com" target="_blank" rel="noopener">apify.com</a> e crie a conta (dá para entrar com o Google).</li>
+      <li>Vá em <span class="path">Settings › API &amp; Integrations</span> e clique em <b>Create new token</b>. Dê um nome e escolha a validade.</li>
+      <li>Copie o token. Na pasta do pacote, copie o <code class="i">.env.exemplo</code> para <code class="i">.env</code>, abra o <code class="i">.env</code> e cole o token no lugar de <code class="i">cole_seu_token_da_apify_aqui</code>.</li>
+    </ol>
+    <div class="code"><button class="copy" type="button" data-target="env">Copiar</button><pre id="env">copy .env.exemplo .env</pre></div>
+    <p class="meta">Mac/Linux: cp .env.exemplo .env</p>
+    <p>Depois avise o agente:</p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="p-env">Copiar</button><pre id="p-env">Já colei o token no .env, faça um teste de verificação.</pre></div>
+    <p class="meta">Não cole o token no chat. Se ele pedir para corrigir o PATH (Node ou ffmpeg), pode aceitar.</p>
+  </div></li>
+
+  <li class="step" data-id="s6"><div class="num">6</div><div class="body">
+    <div class="head"><h3>Peça o site do cliente</h3><label class="check"><input type="checkbox" id="c-s6"> feito</label></div>
+    <p>Escolha um negócio da sua cidade que não tem site (ou tem um site ruim) e mande o @ do Instagram, o link do perfil ou o nome + cidade:</p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="p-site">Copiar</button><pre id="p-site">Faz o site do @perfil_do_cliente, de Cidade/UF.</pre></div>
+    <p>A skill <b>site-do-cliente</b> abre a pasta <span class="path">clientes/&lt;nome&gt;/</span>, coleta o Instagram (fotos reais e reels), procura no Google Maps, Facebook, CNPJ, domínio e concorrentes, monta o dossiê com fonte e mede as cores do logo.</p>
+    <p class="meta">Cansou de aprovar cada ação? No campo de mensagem dá para mudar o modo de permissão para automático.</p>
+  </div></li>
+
+  <li class="step" data-id="s7"><div class="num">7</div><div class="body">
+    <div class="head"><h3>Responda: padrão ou premium?</h3><label class="check"><input type="checkbox" id="c-s7"> feito</label></div>
+    <ul>
+      <li><b>Padrão:</b> identidade da marca, rápido no celular, focado em chamar no WhatsApp, Google e SEO.</li>
+      <li><b>Premium:</b> nível Awwwards, com pesquisa de referências premiadas e movimento na rolagem. Foi o escolhido na aula.</li>
+    </ul>
+    <p>No premium ele faz uma entrevista de 8 perguntas. Como o cliente é demonstrativo, deixe ele responder pelo dossiê (para um cliente real, mande as perguntas a ele):</p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="p-prem">Copiar</button><pre id="p-prem">Premium. O cliente é demonstrativo: responda você as perguntas da entrevista com base no dossiê.</pre></div>
+    <p>Quando ele mostrar o roteiro de cenas e perguntar se pode construir, mande seguir com o recomendado.</p>
+    <p class="meta">Sem ferramenta de geração de vídeo conectada, o premium sai sem vídeo gerado por I.A.: o movimento é feito em código com as fotos e reels reais.</p>
+  </div></li>
+
+  <li class="step" data-id="s8"><div class="num">8</div><div class="body">
+    <div class="head"><h3>Veja o site no computador e otimize</h3><label class="check"><input type="checkbox" id="c-s8"> feito</label></div>
+    <p>Ele constrói o site e roda a otimização (skill <b>site-otimizado</b>), com prints do celular para corrigir o que for preciso. Para abrir no seu navegador:</p>
+    <div class="code"><button class="copy" type="button" data-target="serve">Copiar</button><pre id="serve">node .claude/skills/site-otimizado/scripts/serve.mjs clientes/NOME-DO-CLIENTE/03-site</pre></div>
+    <p class="meta">Abra http://localhost:8765. Troque NOME-DO-CLIENTE pelo nome da pasta que ele criou.</p>
+    <p>Para medir a nota igual ao PageSpeed:</p>
+    <div class="code"><button class="copy" type="button" data-target="lh">Copiar</button><pre id="lh">npx -y lighthouse@12 http://localhost:8765 --form-factor=mobile --view</pre></div>
+    <p>Não gostou de algo ou a nota veio baixa? Mande o print e peça:</p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="p-otim">Copiar</button><pre id="p-otim">Use a sua skill de otimização e melhore isso aqui.</pre></div>
+  </div></li>
+
+  <li class="step" data-id="s9"><div class="num">9</div><div class="body">
+    <div class="head"><h3>Publique a prévia na Hostinger</h3><label class="check"><input type="checkbox" id="c-s9"> feito</label></div>
+    <p><b>A VPS:</b> na Hostinger, <span class="path">Hospedagem › Servidor VPS › KVM 2</span> (o indicado na aula). Localização com menor latência (Brasil), sistema padrão (Ubuntu), backup diário não precisa. Você também precisa de um domínio seu: a prévia entra numa subpasta dele.</p>
+    <div class="links"><a class="btn main" href="https://www.hostinger.com/br?REFERRALCODE=OX4DIEGOR8B5" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Hostinger com 20% de desconto</a></div>
+    <p class="meta">O desconto vale na primeira compra. Já tem conta? Crie com outro e-mail.</p>
+    <p><b>Ligar o Claude Code à Hostinger:</b> no painel, menu da esquerda › <b>API</b> › <b>Claude Code</b> › configuração manual. O comando é este:</p>
+    <div class="code"><button class="copy" type="button" data-target="hp">Copiar</button><pre id="hp">/plugin install hostinger@claude-plugins-official</pre></div>
+    <p>Escolha o plugin <b>"por Hostinger"</b>, clique em <b>Adicionar</b> e faça o login na sua conta Hostinger para autorizar. No app do Claude ele pode aparecer como o card <b>Hostinger Connector</b>.</p>
+    <p><b>Peça a publicação:</b></p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="p-dep">Copiar</button><pre id="p-dep">Ótimo. Agora vamos subir esse site como prévia dentro do meu domínio seudominio.com.br, numa subpasta, para eu mandar ao cliente.</pre></div>
+    <ul>
+      <li>Ele pergunta <b>subpasta ou subdomínio</b>: responda <b>subpasta</b>.</li>
+      <li>Pergunta o que fazer com o <b>WhatsApp e o telefone</b> do cliente: escolha <b>travar com aviso</b>. Quem clicar vê que o site é demonstrativo e o cliente não recebe mensagem de curioso.</li>
+      <li>Depois de instalar o plugin, responda <b>"Instalei, pode publicar"</b>. Ele localiza o domínio, cria a subpasta, sobe o site e confere no ar.</li>
+    </ul>
+    <p>Meça a prévia no celular em <a href="https://pagespeed.web.dev" target="_blank" rel="noopener">pagespeed.web.dev</a>. O SEO fica baixo de propósito: é o <code class="i">noindex</code> que mantém a prévia fora do Google.</p>
+    <p class="meta">Se o seu domínio está só registrado na Hostinger e o site roda em outro servidor, o agente avisa e pergunta como publicar. Só autorize acesso a servidor que seja seu. Detalhes no arquivo 3-deploy-hostinger/LEIA.md do pacote.</p>
+  </div></li>
+
+  <li class="step" data-id="s10"><div class="num">10</div><div class="body">
+    <div class="head"><h3>Mande a prévia ao cliente</h3><label class="check"><input type="checkbox" id="c-s10"> feito</label></div>
+    <p>Uma mensagem curta, sem preço. O preço você fala na conversa, depois que ele gostar:</p>
+    <div class="code wrap-text"><button class="copy" type="button" data-target="msg">Copiar</button><pre id="msg">Oi, tudo bem? Aqui é [seu nome], faço sites para negócios de [cidade]. Vi o Instagram da [nome do negócio] e montei uma prévia de como poderia ficar o site de vocês, com as fotos e as informações que já estão no perfil e no Google:
+[link da prévia]
+
+É só uma demonstração, não está publicada no nome de vocês. Se gostarem, ajusto do jeito que quiserem e coloco no ar no domínio de vocês. Posso te mostrar?</pre></div>
+    <p>Se ele gostar, pergunte (o agente também deixa essa lista no <span class="path">GUIA.md</span> do cliente):</p>
+    <ul>
+      <li>Posso usar as fotos do Instagram no site oficial? (autorização por escrito)</li>
+      <li>Vocês já têm domínio? Quem tem o acesso?</li>
+      <li>Preços, cardápio ou tabela atual.</li>
+      <li>Fazem entrega? Qual o raio e o pedido mínimo?</li>
+      <li>Horários e endereço estão certos? Tem outra unidade?</li>
+      <li>Fotos da fachada, do salão e da equipe.</li>
+      <li>Logo em vetor ou PNG com fundo transparente.</li>
+      <li>A história da casa: ano de fundação, quem começou.</li>
+    </ul>
+    <p class="meta">Fechou? No site oficial: tire o noindex e o selo de demonstrativo, ligue o WhatsApp e o telefone de verdade e rode a otimização de novo para o SEO chegar a 100.</p>
+  </div></li>
+</ol>
+
+<h2>Deu erro? Procure aqui</h2>
+<p class="sub">As mensagens mais comuns e o que fazer.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Mensagem ou situação</th><th>O que fazer</th></tr></thead>
+  <tbody>
+    <tr><td>APIFY_TOKEN ausente</td><td>Crie o arquivo <code class="i">.env</code> (passo 5) na pasta onde o Claude Code está aberto.</td></tr>
+    <tr><td>HTTP 401 na Apify</td><td>Token errado ou vencido: gere outro e cole no <code class="i">.env</code>.</td></tr>
+    <tr><td>HTTP 402 ou limite na Apify</td><td>O crédito do mês acabou. Espere o mês virar ou ative o pagamento.</td></tr>
+    <tr><td>Perfil não encontrado ou privado</td><td>Confira o @. Perfil privado não dá para coletar: ele segue com Google e Facebook.</td></tr>
+    <tr><td>ffmpeg ou node não encontrado</td><td>Instale (passo 1) e aceite quando o agente oferecer corrigir o PATH. Feche e abra o Claude Code.</td></tr>
+    <tr><td>/skills não mostra as 4 skills</td><td>Abra uma sessão nova já dentro da pasta do pacote (passo 3).</td></tr>
+    <tr><td>Imagens não aparecem no site local</td><td>Espere a otimização terminar. Se continuar, peça para ele corrigir os caminhos das imagens.</td></tr>
+    <tr><td>Agente não acha o plugin da Hostinger</td><td>Instale de novo (passo 9), autorize a conta e reabra o Claude Code.</td></tr>
+    <tr><td>SEO baixo na prévia</td><td>Normal: é o noindex. No domínio do cliente, sem noindex, ele chega a 100.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Comunidade e material</h2>
+<div class="links">
+  <a class="btn main" href="https://klauslabs.com.br/grupo" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Comunidade gratuita</a>
+  <a class="btn" href="https://github.com/dilandia/klaus-labs/tree/main/site-com-ia-video-09" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Material no GitHub</a>
+  <a class="btn" href="https://www.youtube.com/channel/UCHXHRdd6Sp3Cd7poovCBbew" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Canal @diegorgo</a>
+  <a class="btn" href="https://klauslabs.com.br" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Klaus Labs PRO</a>
+</div>
+<p class="meta" style="margin-top:14px">Travou? Mande o print e o número do passo na comunidade. Montou? Mostre o site lá.</p>
+
+<footer><span>Klaus Labs · klauslabs.com.br/grupo</span><button class="reset" type="button" id="reset">Desmarcar tudo</button></footer>
+</div>
+
+<script>
+(function(){
+  var KEY='kl-site-com-ia-v1', state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  var boxes=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+  function render(){
+    var n=0;
+    boxes.forEach(function(b){ var li=b.closest('.step'); var on=!!state[li.dataset.id]; b.checked=on; li.classList.toggle('done',on); if(on)n++; });
+    document.getElementById('count').textContent=n+' de '+boxes.length;
+    document.getElementById('fill').style.width=(n/boxes.length*100)+'%';
+  }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  boxes.forEach(function(b){ b.addEventListener('change',function(){ state[b.closest('.step').dataset.id]=b.checked; save(); render(); }); });
+  document.getElementById('reset').addEventListener('click',function(){ state={}; save(); render(); });
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=document.getElementById(btn.dataset.target), text=pre.textContent;
+      function done(){ btn.textContent='Copiado'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent='Copiar'; btn.classList.remove('ok'); },1800); }
+      function fallback(){ var r=document.createRange(); r.selectNodeContents(pre); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Ctrl+C'; }
+      try{ navigator.clipboard.writeText(text).then(done,fallback); }catch(e){ fallback(); }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

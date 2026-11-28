@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KM Motion — demonstração dos efeitos</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="km-motion.css">
+<style>
+  :root { --bg:#F3EEE6; --ink:#1B1712; --soft:#6B6258; --acc:#B4532A; --dark:#16130F; }
+  *{box-sizing:border-box;margin:0} img,video{max-width:100%;display:block}
+  body{font:17px/1.6 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.02}
+  h1{font-size:clamp(48px,9vw,128px)} h2{font-size:clamp(34px,5.5vw,72px)}
+  .kicker{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  section{padding:clamp(80px,12vw,160px) 0}
+  .hero{min-height:100svh;display:grid;align-content:end;padding-bottom:12vh}
+  .hero p{max-width:52ch;color:var(--soft);margin-top:24px}
+  .blob{position:absolute;right:6vw;top:14vh;width:min(38vw,420px);aspect-ratio:1;border-radius:50%;
+        background:radial-gradient(circle at 30% 30%,#E7A47C,var(--acc) 60%,#7A3418);opacity:.9;z-index:0}
+  .hero > :not(.blob){position:relative;z-index:1}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;min-height:200px}
+  .num{font:400 clamp(44px,6vw,80px)/1 Georgia,serif;color:var(--acc)}
+  .stage-dark{background:var(--dark);color:#F3EEE6;display:grid;place-items:center;text-align:center}
+  .stage-dark .big{font:400 clamp(60px,14vw,220px)/.9 Georgia,serif}
+  .pbar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--acc)}
+  .track-wrap{height:100%;display:flex;align-items:center;padding-left:clamp(20px,5vw,64px)}
+  .slide{color:var(--ink);width:min(70vw,520px);aspect-ratio:4/5;margin-right:24px;border-radius:22px;background:#E2D7C8;display:grid;place-items:end start;padding:28px;font:400 32px/1 Georgia,serif}
+  .slide:nth-child(even){background:#D9C6B1}
+  .steps{position:relative;height:100%;display:grid;place-items:center}
+  .km-step{max-width:22ch;text-align:center;font:400 clamp(30px,5vw,60px)/1.1 Georgia,serif}
+  .btn{display:inline-block;margin-top:32px;padding:18px 34px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+  @media (max-width:760px){.grid3{grid-template-columns:1fr}.blob{opacity:.35}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero wrap" style="position:relative" data-km-bg="#F3EEE6" data-km-ink="#1B1712">
+    <div class="blob" data-km-mouse="18" data-km-parallax="0.12" aria-hidden="true"></div>
+    <p class="kicker" data-km="fade">Demonstração · KM Motion</p>
+    <h1 data-km="words">A rolagem conta a história</h1>
+    <p data-km="up" data-km-delay="300">Cada bloco abaixo mostra um efeito do motor. Os números são de exemplo, para ver a contagem funcionar.</p>
+  </section>
+
+  <section class="wrap" data-km-bg="#FFFFFF" data-km-ink="#1B1712">
+    <p class="kicker" data-km="fade">Revelações</p>
+    <h2 data-km="up">Entram quando aparecem</h2>
+    <div class="grid3">
+      <div class="card" data-km="left"><div class="num" data-km="count" data-km-to="120" data-km-suffix="+">0</div><p>Contagem (exemplo)</p></div>
+      <div class="card" data-km="up" data-km-delay="120"><div class="num" data-km="count" data-km-to="4.9" data-km-decimals="1">0</div><p>Com casa decimal</p></div>
+      <div class="card" data-km="right" data-km-delay="240"><div class="num" data-km="count" data-km-to="72" data-km-prefix="R$ " data-km-suffix=" mil">0</div><p>Com prefixo e sufixo</p></div>
+    </div>
+  </section>
+
+  <section data-km-scene data-km-length="3" data-km-bg="#16130F" data-km-ink="#F3EEE6" id="pico">
+    <div class="km-stage stage-dark">
+      <div>
+        <p class="kicker" data-km-opacity="0,1" data-km-range="0,.2">Cena presa · o pico</p>
+        <div class="big" data-km-scale=".6,1.1" data-km-opacity=".15,1" data-km-range="0,.7">devagar</div>
+        <p data-km-y="60,0" data-km-opacity="0,1" data-km-range=".55,.85" style="margin-top:56px">O que importa ganha rolagem longa.</p>
+      </div>
+      <div class="pbar" data-km="progress" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section data-km-scene data-km-length="3" data-km-bg="#F3EEE6" data-km-ink="#1B1712">
+    <div class="km-stage">
+      <div class="track-wrap">
+        <div data-km="track">
+          <div class="slide">01 · Trilho</div><div class="slide">02 · desliza</div><div class="slide">03 · de lado</div><div class="slide">04 · com a rolagem</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-km-scene data-km-length="3" data-km-steps="3">
+    <div class="km-stage">
+      <div class="steps">
+        <p class="km-step">Primeiro: uma ideia por vez.</p>
+        <p class="km-step">Depois: a próxima substitui.</p>
+        <p class="km-step">No fim: a decisão fica clara.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-km-scene data-km-length="3" data-km-bg="#000000" data-km-ink="#FFFFFF" id="video">
+    <div class="km-stage" style="display:grid;place-items:center;background:#000">
+      <video data-km="scrub" src="video-teste.mp4" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:cover"></video>
+      <p class="kicker" style="position:absolute;left:24px;bottom:24px;color:#fff" data-km-opacity="0,1" data-km-range="0,.15">Vídeo na rolagem · o cronômetro anda com a rodinha</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="text-align:center">
+    <h2 data-km="blur">Fechamento com uma chamada só</h2>
+    <a class="btn" href="#" data-km-magnet="0.35">Botão magnético</a>
+  </section>
+</main>
+<script src="km-motion.js" defer></script>
+<script>
+  // movimento-assinatura: lê o progresso da cena do pico e gira o kicker (exemplo da API KM.on)
+  addEventListener("DOMContentLoaded", function () {
+    KM.on("#pico", function (p) { document.querySelector("#pico .kicker").style.letterSpacing = (0.14 + p * 0.3).toFixed(3) + "em"; });
+  });
+</script>
+</body>
+</html>

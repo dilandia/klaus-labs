@@ -50,6 +50,16 @@ Funciona no OpenBot, Hermes, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Cl
 - Pasta: [paperclip-video-08](paperclip-video-08)
 - Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/paperclip-video-08/README.md`
 
+### 5. Site com I.A.: do @ do Instagram ao site pronto
+
+[![Site com I.A.: do @ do Instagram ao site pronto](imagens/site-com-ia-video-09.jpg)](site-com-ia-video-09)
+
+**Um site profissional para o seu cliente a partir do @ do Instagram dele.** Um pacote de skills para o Claude Code: o agente coleta o Instagram com as fotos reais, pesquisa Google Maps, CNPJ e concorrentes, mede as cores do logo, monta o site (padrão ou premium), otimiza até 100 no PageSpeed e publica uma prévia na Hostinger para você mostrar ao cliente. Vem com o guia interativo de 10 passos e o bônus de otimização.
+
+- Pasta: [site-com-ia-video-09](site-com-ia-video-09)
+- Guia passo a passo: https://klauslabs.com.br/guia/site-com-ia/
+- Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/site-com-ia-video-09/LEIA-ME.md`
+
 ---
 
 ## Como usar com o seu agente (sem baixar nada)

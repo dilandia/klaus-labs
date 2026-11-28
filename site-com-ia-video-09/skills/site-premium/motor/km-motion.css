@@ -1,0 +1,66 @@
+/* KM Motion — estilos do motor (Klaus Agência). Ajuste tempos/curvas aqui ou sobrescreva na página. */
+:root { --km-ease: cubic-bezier(.16, 1, .3, 1); --km-dur: 1000ms; }
+/* entradas laterais (left/right) não podem criar rolagem lateral; clip não quebra o position:sticky (hidden quebraria) */
+html, body { overflow-x: clip; }
+
+/* Transform composto: cena (--km-t) + ponteiro (--km-m) + paralaxe (--km-pl) + revelação (--km-r). Nada sobrescreve nada. */
+[data-km-x], [data-km-y], [data-km-scale], [data-km-rotate], [data-km-mouse], [data-km-magnet], [data-km-parallax],
+[data-km="up"], [data-km="down"], [data-km="left"], [data-km="right"], [data-km="scale"] {
+  transform: var(--km-r, translate(0)) var(--km-t, translate(0)) var(--km-pl, translate(0)) var(--km-m, translate(0));
+  will-change: transform;
+}
+[data-km-magnet], [data-km-mouse] { transition: transform .5s var(--km-ease); }
+
+/* ---- Revelações (escondidas só com JS ligado) ---- */
+.km-on [data-km="fade"], .km-on [data-km="up"], .km-on [data-km="down"], .km-on [data-km="left"],
+.km-on [data-km="right"], .km-on [data-km="scale"], .km-on [data-km="blur"] {
+  opacity: 0; transition: opacity var(--km-dur) var(--km-ease), transform var(--km-dur) var(--km-ease), filter var(--km-dur) var(--km-ease);
+}
+.km-on [data-km="up"]    { --km-r: translateY(40px); }
+.km-on [data-km="down"]  { --km-r: translateY(-40px); }
+.km-on [data-km="left"]  { --km-r: translateX(-56px); }
+.km-on [data-km="right"] { --km-r: translateX(56px); }
+.km-on [data-km="scale"] { --km-r: scale(.92); }
+.km-on [data-km="blur"]  { filter: blur(14px); }
+.km-on [data-km].km-in   { opacity: 1; --km-r: translate(0); filter: none; }
+
+/* máscara: imagem/bloco se abre de baixo para cima */
+.km-on [data-km="mask"] { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--km-ease); }
+.km-on [data-km="mask"].km-in { clip-path: inset(0 0 0 0); }
+
+/* palavras sobem por trás de uma "janela" */
+[data-km="words"] .km-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+[data-km="words"] .km-w > span { display: inline-block; }
+.km-on [data-km="words"] .km-w > span { transform: translateY(105%); transition: transform .9s var(--km-ease); }
+.km-on [data-km="words"].km-in .km-w > span { transform: none; }
+
+[data-km="count"] { font-variant-numeric: tabular-nums; }
+
+/* ---- Cenas presas ---- */
+[data-km-scene] { position: relative; }
+[data-km-scene] > .km-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.km-calmo [data-km-scene] { height: auto !important; }
+.km-calmo [data-km-scene] > .km-stage { position: relative; height: auto; min-height: 0; padding-block: clamp(48px, 10vh, 120px); }
+.km-calmo [data-km-steps] .km-step + .km-step { margin-top: 1.2em; }
+
+[data-km="track"] { display: flex; width: max-content; will-change: transform; }
+.km-calmo [data-km="track"] { width: auto; flex-wrap: wrap; row-gap: 24px; }
+
+[data-km="progress"] { transform-origin: 0 50%; transform: scaleX(0); }
+
+/* etapas: uma por vez (com data-km-steps). Sem JS ou movimento reduzido: todas visíveis. */
+/* o pai das .km-step precisa ser display:grid (as etapas se empilham na mesma célula) */
+.km-on [data-km-steps] .km-step { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); transition: opacity .6s var(--km-ease), transform .6s var(--km-ease); }
+.km-on [data-km-steps][data-step="1"] .km-step:nth-of-type(1),
+.km-on [data-km-steps][data-step="2"] .km-step:nth-of-type(2),
+.km-on [data-km-steps][data-step="3"] .km-step:nth-of-type(3),
+.km-on [data-km-steps][data-step="4"] .km-step:nth-of-type(4),
+.km-on [data-km-steps][data-step="5"] .km-step:nth-of-type(5),
+.km-on [data-km-steps][data-step="6"] .km-step:nth-of-type(6) { opacity: 1; transform: none; }
+
+/* ---- Fundo que muda com a seção dominante ---- */
+.km-bg-on body { background: var(--km-bg, inherit); color: var(--km-ink, inherit); transition: background-color .8s ease, color .8s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

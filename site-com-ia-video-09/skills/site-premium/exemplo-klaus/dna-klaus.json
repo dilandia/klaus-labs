@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "name": "KLAUS Agência Digital — DNA da nova identidade (site novo)",
+    "description": "Design DNA extraído do site institucional novo da KLAUS (prévia), base oficial do brandbook e do Instagram. Editorial claro, tipografia gigante com uma palavra em serifa itálica, um único acento vermelho vindo da logo, mídia real dos clientes e movimento calmo.",
+    "source_references": [
+      "https://klausagencia.com.br/previa/nova-home/ (prints 1440x900 em 14 alturas + mobile 390x844 @3x em 15 alturas, em brand/prints/)",
+      "KLAUS SITE INSTITUCIONAL/index.html (tokens :root, componentes, scripts)",
+      "KLAUS SITE INSTITUCIONAL/design-dna.json (DNA da inspiração moremedia.at)",
+      "Desktop/KLAUS/GRADE- LOGO.png (logo original: vermelho #DE0240 + grafite #333333)"
+    ],
+    "created_at": "2026-10-02",
+    "method": "medição: navegador headless nav.mjs + scripts/measure-colors.mjs (k=8, deterministic_stratified, 160.000 px por print) + leitura do CSS/DOM"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "monocromático quente (neutros papel/tinta) + 1 acento complementar (vermelho da logo)",
+      "primary": { "hex": "#15140F", "role": "tinta: títulos, texto principal, botão primário, pílula flutuante" },
+      "secondary": { "hex": "#F7F5F0", "role": "creme: seções alternadas (Agência, Serviços, Índice), fundo de cards e capas" },
+      "accent": { "hex": "#DE0240", "role": "vermelho da logo: chevron '<', seta do selo, pontos do marquee, hover de botão/link, linha do gráfico. Nunca fundo de seção no site." },
+      "neutral": {
+        "scale": ["#FFFFFF", "#F7F5F0", "#E4E0D9", "#D3D1CC", "#B7B2AA", "#89857F", "#5B5954", "#3A3934", "#15140F"],
+        "usage": "#FFFFFF fundo principal; #F7F5F0 seção alternada; #E4E0D9 divisórias 1px; #D3D1CC contorno do texto vazado e borda de botão secundário; #B7B2AA título grande sobre o escuro; #89857F números mono/legendas; #5B5954 eyebrow e texto secundário; #3A3934 corpo de texto; #15140F títulos e texto forte sobre claro. Escuro de seção: #151412."
+      },
+      "semantic": {
+        "success": "#1FBF5F (ponto 'online' pulsando, check do agente)",
+        "warning": "#E5A100 (estrelas de avaliação)",
+        "error": "#DE0240 (mesmo acento; usar com parcimônia)",
+        "info": "#89857F (nota/legenda neutra)"
+      },
+      "surface": {
+        "background": "#FFFFFF",
+        "card": "#F7F5F0 (claro) / #151412 (painéis escuros de tecnologia)",
+        "elevated": "#FFFFFF com sombra difusa (balões/pílulas, mockups) ou #232220 dentro do escuro"
+      },
+      "contrast_strategy": "escuro-sobre-claro dominante, com blocos escuros #151412 para contato e tecnologia; o vermelho só como pontuação. Títulos no escuro em cinza quente #B7B2AA com a palavra em serifa em branco.",
+      "measurement": { "k": 8, "sampling": { "method": "deterministic_stratified", "max_pixels": 160000 }, "tool": "measure-colors.mjs" },
+      "measured_palette": {
+        "d-00 hero (branco)": [{ "hex": "#ffffff", "coverage": 0.8534, "role": "background" }, { "hex": "#eae3da", "coverage": 0.0693, "role": "card da fita (topo)" }, { "hex": "#15140f", "coverage": 0.0643, "role": "text" }, { "hex": "#dd0743", "coverage": 0.0002, "role": "accent (seta do selo)" }],
+        "d-02 cena da fita": [{ "hex": "#e7ded4", "coverage": 0.5108, "role": "background (card creme rosado)" }, { "hex": "#fffefe", "coverage": 0.318, "role": "branco + balões" }, { "hex": "#9f0219", "coverage": 0.0809, "role": "cetim sombra" }, { "hex": "#e0193e", "coverage": 0.0478, "role": "cetim luz" }, { "hex": "#5e050c", "coverage": 0.0367, "role": "cetim profundo" }, { "hex": "#3ac772", "coverage": 0.0001, "role": "ponto verde do balão" }],
+        "d-07 agência (creme)": [{ "hex": "#f7f5f1", "coverage": 0.9532, "role": "background" }, { "hex": "#15140f", "coverage": 0.0191, "role": "text" }, { "hex": "#c7c5c0", "coverage": 0.0095, "role": "divisória" }, { "hex": "#494843", "coverage": 0.0093, "role": "corpo" }, { "hex": "#de0240", "coverage": 0.0005, "role": "accent (sup dos números)" }],
+        "d-09 tecnologia (painéis)": [{ "hex": "#fefdfc", "coverage": 0.5402, "role": "background" }, { "hex": "#171614", "coverage": 0.4376, "role": "painel escuro" }, { "hex": "#1eb95c", "coverage": 0.0008, "role": "status online" }],
+        "d-11 contato (escuro)": [{ "hex": "#151412", "coverage": 0.7789, "role": "background" }, { "hex": "#ffffff", "coverage": 0.2039, "role": "text/serifa" }, { "hex": "#b6b2ab", "coverage": 0.0129, "role": "título em cinza quente" }, { "hex": "#d90440", "coverage": 0.0003, "role": "accent (seta do selo)" }],
+        "m-00 mobile hero": [{ "hex": "#ffffff", "coverage": 0.9056, "role": "background" }, { "hex": "#15140f", "coverage": 0.0727, "role": "text" }, { "hex": "#da0441", "coverage": 0.0002, "role": "accent" }]
+      },
+      "accent_coverage_note": "o vermelho medido fica entre 0,01% e 0,05% da tela fora da cena da fita — é pontuação, não superfície. Na cena da fita chega a ~16% (cetim #9F0219/#E0193E/#5E050C)."
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "clamp(52px, 8.6vw, 132px) — medido 123,84px a 1440px / 52px a 390px", "weight": "800", "line_height": "0.95", "tracking": "-0.045em" },
+        "heading_1": { "size": "clamp(54px, 9vw, 140px) (Vamos conversar?)", "weight": "800", "line_height": "0.95", "tracking": "-0.05em" },
+        "heading_2": { "size": "clamp(34px, 3.6vw, 52px) — medido 51,84px / 34px mobile", "weight": "700", "line_height": "1.05", "tracking": "-0.025em" },
+        "heading_3": { "size": "clamp(18px, 1.5vw, 22px) (título de case) / 24px (painel)", "weight": "700", "line_height": "1.2", "tracking": "-0.015em" },
+        "body": { "size": "16px (lead 16–19px)", "weight": "400", "line_height": "1.6", "tracking": "0" },
+        "body_small": { "size": "14–15px", "weight": "400", "line_height": "1.6", "tracking": "0" },
+        "caption": { "size": "11–12.5px JetBrains Mono", "weight": "400", "line_height": "1.4", "tracking": "0.08em (uppercase nos rótulos de painel)" },
+        "overline": { "size": "12px", "weight": "500", "line_height": "1.6", "tracking": "0.14em uppercase, cor #5B5954" }
+      },
+      "font_families": {
+        "heading": "Hanken Grotesk 700/800 (Google Fonts) — substituto aberto da Scto Grotesk A da referência",
+        "body": "Hanken Grotesk 400/500/600",
+        "mono": "JetBrains Mono 400/500 (rótulos técnicos, números de índice 01–04, URL de navegador, passos do agente)",
+        "accent_serif": "Instrument Serif itálica 400 — só na palavra/expressão de destaque do título"
+      },
+      "font_style_notes": "grotesca neutra, pesada e apertada nos títulos (tracking negativo forte), contraposta a UMA expressão em serifa itálica fina no fim do título ('ser escolhidas.', 'Medido em vendas.', 'conversar?'). A serifa é a voz humana; a grotesca é a firmeza. Números grandes 800 com sufixo vermelho sobrescrito (+, /7, dias, x)."
+    },
+    "spacing": {
+      "base_unit": "4px (ritmo prático de 8)",
+      "scale": ["4", "8", "10", "14", "16", "22", "26", "30", "40", "50", "70", "90–150 (seções)"],
+      "content_density": "spacious",
+      "section_rhythm": "seções de clamp(80px,10vw,130px) a 150px de respiro vertical; blocos alternam branco → creme → branco → escuro → creme; dentro do bloco, eyebrow → 14–20px → título → 40–50px → conteúdo"
+    },
+    "layout": {
+      "grid_system": "12 colunas com spans assimétricos (7/5, 8/4) para cases; 2 colunas para texto; 3 colunas para painéis e índice",
+      "max_content_width": "1440px",
+      "columns": "12",
+      "gutter": "clamp(14px,1.6vw,24px); margem lateral clamp(20px,3.2vw,46px)",
+      "breakpoints": ["390 (mobile de referência)", "800", "900", "1000", "1440"],
+      "alignment_tendency": "assimétrico alinhado à esquerda; só o contato é centralizado"
+    },
+    "shape": {
+      "border_radius": { "small": "6px (barra de URL), 12px (mini cards de painel)", "medium": "14px (cards, mídia, acordeão) — token --rad", "large": "30–38px (mockup de celular)", "pill": "999px (botões, balões, pílula flutuante)" },
+      "border_usage": "subtle 1px #E4E0D9 (claro) / rgba(255,255,255,.1) (escuro)",
+      "divider_style": "linha fina 1px de largura total acima de números, índice e rodapé"
+    },
+    "elevation": {
+      "shadow_style": "quase plano; sombra suave e difusa só em objetos flutuantes",
+      "levels": {
+        "low": "0 1px 0 #E4E0D9 (header grudado)",
+        "medium": "0 12px 30px rgba(21,20,15,.10) (balões)",
+        "high": "0 30px 60–70px rgba(21,20,15,.18–.28) (mockups celular/navegador, pílula)"
+      },
+      "depth_cues": "sobreposição (balões sobre a fita, celular sobre card creme), blur de vidro nos balões e no header, sombra de chão da fita"
+    },
+    "iconography": {
+      "style": "geométrico mínimo derivado da logo: chevron '<' (clip-path) como bullet/ícone/seta; demais ícones em traço (Lucide) ou glifos sólidos simples (redes sociais)",
+      "stroke_weight": "1.5–2px (Lucide 24px)",
+      "size_scale": ["7x10px (bullet chevron)", "16–17px (ícones de botão/rede)", "22x34px (seta do selo)", "22x32px (chevron de destaque)"],
+      "preferred_set": "chevron próprio do K + Lucide; sem emoji"
+    },
+    "motion": {
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "duration_scale": { "micro": "300–400ms (cor, seta do botão, hover)", "normal": "600–900ms (reveal, acordeão, menu)", "macro": "1,1s (subida das linhas do hero); loops lentos 18s (selo), 40s (marca d'água), 50–70s (marquee/rolagem de site), 7s (flutuar dos balões)" },
+      "entrance_pattern": "fade + translateY(30px) ao entrar na tela, com atraso escalonado de .08s; linhas do hero sobem de dentro de máscara (overflow hidden)",
+      "exit_pattern": "sem saídas coreografadas; menu fecha com clip-path para cima",
+      "philosophy": "calmo e preciso — nada pula, nada quica; respeita prefers-reduced-motion"
+    },
+    "components": {
+      "button_style": "pílula 50px de altura; primário tinta #15140F com texto branco e seta '→' que desliza 4px, hover vira vermelho; secundário contorno 1px #D3D1CC, hover contorno tinta",
+      "input_style": "não há formulário no site; padrão inferido: campo 50px, borda 1px #E4E0D9, raio 14px, foco em tinta",
+      "card_style": "mídia em card raio 14px sobre fundo neutro (#E3DDD3/#ECEBE8/#E9E6DF) com mockup flutuando; legenda abaixo: eyebrow com o cliente + frase em h3 700",
+      "navigation_pattern": "header fixo mínimo (logo + telefone + 'Menu ≡'); menu em tela cheia escuro com itens gigantes numerados em mono; pílula flutuante 'Fale com a gente'",
+      "modal_style": "não usa modal; o menu tela cheia faz o papel de sobreposição",
+      "list_style": "linhas com divisória 1px e bullet chevron vermelho; índice de serviços com '→' que aparece no hover",
+      "component_notes": "selo circular com texto girando + seta/chevron vermelho no centro; balões (pílulas brancas translúcidas com ponto verde pulsando ou chevron); acordeão de 4 colunas com rótulo vertical e número mono; painéis escuros com grade de 44px mascarada; números grandes com sufixo vermelho sobrescrito; marquee em texto vazado"
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["confiante", "editorial", "limpo", "caloroso", "preciso"],
+      "visual_metaphor": "uma fita de cetim vermelha que amarra tudo e vira o K: um só time conectando anúncio, conteúdo, Google, site e atendimento",
+      "era_influence": "editorial suíço contemporâneo (agências europeias 2024–2026) com toque de revista de moda na serifa itálica",
+      "genre": "agência criativa premium / editorial",
+      "personality_traits": ["direta", "segura sem arrogância", "humana", "organizada", "moderna sem modismo"],
+      "adjectives": ["clara", "adulta", "arejada", "precisa", "quente"]
+    },
+    "visual_language": {
+      "complexity": "minimal com momentos ricos (fita, painéis de I.A.)",
+      "ornamentation": "subtle accents",
+      "whitespace_usage": "generoso — o branco é parte da marca",
+      "visual_weight_distribution": "peso no título gigante à esquerda e na mídia; contrapeso pelo selo à direita",
+      "focal_strategy": "progressive reveal — um foco por dobra",
+      "contrast_level": "alto em tipografia, baixo em superfícies (branco/creme)",
+      "texture_usage": "quase nenhuma; cetim da fita, marca d'água da logo e grade fina nos painéis escuros"
+    },
+    "composition": {
+      "hierarchy_method": "scale contrast (título 8–9x o corpo) + troca de família (grotesca → serifa itálica)",
+      "balance_type": "asymmetric",
+      "flow_direction": "vertical, de cima para baixo, alternando faixas de cor",
+      "grouping_strategy": "seções em faixas de largura total com eyebrow numerado/rotulado; divisórias finas agrupam listas e números",
+      "negative_space_role": "dá prestígio e respiro; separa ideias em vez de linhas e caixas"
+    },
+    "imagery": {
+      "photo_treatment": "mídia real dos clientes, luz clara e natural, cores verdadeiras; reels exibidos como vídeo dentro de mockup de celular, nunca print",
+      "illustration_style": "nenhuma ilustração; elementos gráficos geométricos e a fita 3D",
+      "graphic_elements": ["chevron '<' do K", "selo circular girando", "marca d'água da logo repetida", "fita de cetim formando o K", "balões de status", "texto vazado", "mockups de celular e navegador", "grade fina em fundo escuro"],
+      "pattern_usage": "marca d'água KLAUS repetida e rotacionada -14° a 7–12% de opacidade, só sobre escuro",
+      "image_shape": "retângulos com raio 14px; telas de celular 24–30px"
+    },
+    "interaction_feel": {
+      "feedback_style": "cor (tinta → vermelho) e deslocamento curto",
+      "hover_behavior": "revela (seta desliza, mídia faz zoom 1.05 dentro do card que encolhe .985, mockup sobe 8–10px, texto vazado se preenche)",
+      "transition_personality": "smooth glide",
+      "loading_style": "linhas do hero sobem; contadores numéricos; gráfico se desenha",
+      "microinteraction_density": "moderada — várias, mas lentas e discretas"
+    },
+    "brand_voice_in_ui": {
+      "tone": "direto, humano, sem jargão; frases curtas; 'a gente' e 'você'",
+      "formality": "informal-profissional",
+      "cta_style": "friendly invitation ('Vamos conversar?', 'Fale com a gente', 'Quero um diagnóstico')",
+      "empty_state_approach": "convite em vez de vazio ('O próximo case pode ser o seu.')",
+      "error_tone": "simples e responsável, sem culpar o usuário"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "subtle-accent (moderate na cena da fita)",
+      "performance_tier": "medium (CSS + 1 canvas 2D com quadros de vídeo)",
+      "fallback_strategy": "prefers-reduced-motion desliga animações; sem JS os elementos aparecem estáticos; a fita tem quadros webp estáticos",
+      "primary_technology": "CSS + vanilla JS (IntersectionObserver) + Canvas 2D; sem GSAP, sem Three.js, sem WebGL"
+    },
+    "background_effects": {
+      "type": "video-bg (fita de cetim desenhada em canvas sobre card creme)",
+      "description": "card 16:8,4 raio 14px com degradê radial creme (#F1ECE4 → #E6DDD1 → #D9CDBF); vídeo da fita vermelha formando o K é desenhado num canvas com mix-blend-mode multiply, ligado à rolagem",
+      "technology": "Canvas 2D + <video> oculto + quadros webp",
+      "params": { "color_palette": ["#F1ECE4", "#E6DDD1", "#D9CDBF", "#9F0219", "#E0193E", "#5E050C"], "speed": "ligado à rolagem / loop", "density": "um objeto", "opacity": "1", "blend_mode": "multiply" }
+    },
+    "particle_systems": {
+      "enabled": false, "type": "none", "description": "não há partículas; os 'balões' cumprem o papel de elementos flutuantes", "technology": "n/a",
+      "params": { "count": "0", "shape": "n/a", "size_range": "n/a", "movement_pattern": "n/a", "color_behavior": "n/a", "interaction": "none", "spawn_area": "n/a" }
+    },
+    "3d_elements": {
+      "enabled": false, "type": "pré-renderizado (fita 3D em vídeo, não 3D em tempo real)", "description": "a fita de cetim é renderização 3D exportada como vídeo/quadros", "technology": "vídeo + canvas",
+      "params": { "renderer": "n/a", "lighting": "luz de estúdio suave, brilho de cetim", "camera": "frontal", "materials": "cetim vermelho", "geometry": "fita formando K", "post_processing": [], "interaction_model": "rolagem" }
+    },
+    "shader_effects": {
+      "enabled": false, "type": "none", "description": "sem shaders", "technology": "n/a",
+      "params": { "uniforms": "n/a", "vertex_manipulation": "n/a", "fragment_output": "n/a", "noise_type": "n/a", "distortion": "n/a" }
+    },
+    "scroll_effects": {
+      "parallax": { "enabled": false, "layers": "0", "depth_range": "n/a", "speed_curve": "n/a" },
+      "scroll_triggered_animations": { "enabled": true, "trigger_points": "elemento entrando ~15% na viewport (IntersectionObserver)", "animation_type": "fade-up 30px, counter (250+, 7, 3), draw-SVG (gráfico), sequência de passos do agente, chat digitando, balões entrando em sequência (data-t)", "scrub_behavior": "a fita e os balões seguem o progresso da rolagem; o resto dispara uma vez" },
+      "scroll_morphing": { "enabled": true, "description": "header ganha fundo branco translúcido com blur e linha 1px ao rolar; pílula 'Fale com a gente' sobe depois do hero" }
+    },
+    "text_effects": {
+      "type": "split-line reveal + outline marquee",
+      "description": "linhas do hero sobem de máscaras; marquee de segmentos em texto vazado (stroke 1px #D3D1CC) em direções alternadas, preenche em tinta no hover; texto circular girando no selo",
+      "technology": "CSS keyframes + SVG textPath",
+      "params": { "split_strategy": "by-line", "animation_per_unit": "translateY(105%) → 0 em 1,1s", "stagger": "0,1s", "effect_style": "máscara limpa, sem blur" }
+    },
+    "cursor_effects": {
+      "enabled": true, "type": "custom-cursor (contextual)", "description": "círculo tinta de 86px com rótulo ('Ver case', 'Ver sites', 'Conversar') sobre os cases; some em telas de toque",
+      "params": { "shape": "círculo", "size": "86px", "blend_mode": "normal", "trail": "não", "interaction_zone": "cards de case" }
+    },
+    "image_effects": {
+      "type": "hover zoom + scroll strip",
+      "description": "mídia faz zoom 1.05 dentro do card que encolhe para .985; mockups sobem e giram -1,5°; tira de sites rola verticalmente em loop de 50s dentro do navegador; marca d'água desliza em diagonal",
+      "technology": "CSS",
+      "params": { "filter_pipeline": "nenhum", "hover_transform": "scale(1.05) / translateY(-10px) rotate(-1.5deg)", "reveal_animation": "fade-up", "distortion_type": "none" }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": true, "style": "glass leve",
+      "params": { "blur_radius": "10–12px", "transparency": "branco 90%", "border_treatment": "sem borda", "shadow_type": "0 12px 30px rgba(21,20,15,.1)", "light_source_angle": "de cima" }
+    },
+    "canvas_drawings": {
+      "enabled": true, "type": "video-frame compositing", "description": "canvas desenha os quadros da fita em largura total com multiply", "technology": "Canvas 2D",
+      "params": { "draw_method": "drawImage de vídeo/quadros", "animation_loop": "requestAnimationFrame ligado à rolagem", "color_scheme": "cetim vermelho sobre creme", "responsiveness": "card 16:8,4 no desktop, 3:4 no mobile", "interaction": "rolagem" }
+    },
+    "svg_animations": {
+      "enabled": true, "type": "decorative-loop + path-draw",
+      "description": "selo de texto circular girando 18s; linha do gráfico se desenha (stroke-dashoffset 2,4s) com área em degradê vermelho",
+      "params": { "animation_method": "CSS sobre SVG", "path_morphing": "não", "stroke_animation": "sim (gráfico)", "filter_effects": "não" }
+    },
+    "composite_notes": "A identidade nasce da tensão entre a calma editorial (branco/creme, muito respiro, tipografia gigante) e um único ponto quente (o vermelho da logo, que aparece como chevron, seta, ponto e, uma vez, como a fita de cetim). Os balões com ponto verde comunicam 'operação acontecendo agora' sem precisar de números. Tudo leve: nenhuma lib de animação; o efeito mais pesado é o canvas da fita, com quadros estáticos de fallback. Para Instagram, traduzir: fundo branco/creme, título 800 apertado + serifa itálica, chevron vermelho como marcador, fita/K como peça de capa e balões como 'prova de rotina'."
+  }
+}
