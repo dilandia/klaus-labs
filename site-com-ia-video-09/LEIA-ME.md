@@ -67,7 +67,7 @@ Depois, abra o Claude Code na pasta e confira com `/skills`: as quatro precisam 
 ```
 (ou digite `/plugin`, procure por "frontend-design" e instale.)
 
-**Chave do Instagram (para a `site-do-cliente`).** Crie uma conta grátis na [Apify](https://apify.com), copie o token em *Settings → API & Integrations* e salve na pasta do projeto:
+**Chave do Instagram (para a `site-do-cliente`).** Crie uma conta grátis na [Apify](https://apify.com?fpr=klauslabs), copie o token em *Settings → API & Integrations* e salve na pasta do projeto:
 ```bash
 cp .env.exemplo .env      # Windows: copy .env.exemplo .env
 ```

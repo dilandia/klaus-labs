@@ -3,7 +3,7 @@
 O Instagram mostra "faça login" para navegador automático. A Apify roda scrapers públicos (sem usar a sua conta nem cookie) e devolve os dados em JSON.
 
 ## Criar a chave (5 minutos)
-1. Crie uma conta grátis em https://apify.com (dá para entrar com Google).
+1. Crie uma conta grátis em https://apify.com?fpr=klauslabs (dá para entrar com Google).
 2. Menu **Settings → API & Integrations → Personal API tokens** → copie o token.
 3. Na pasta do projeto, crie um arquivo `.env` com:
    ```

@@ -43,7 +43,7 @@ Depois abra a pasta `site-com-ia-video-09` no Claude Code e mande: *"Instale ess
 
 - **[Claude Code](https://claude.com/claude-code)** (app ou terminal) com uma assinatura do Claude.
 - **[Node.js 18+](https://nodejs.org)** e **ffmpeg** (`winget install ffmpeg` no Windows, `brew install ffmpeg` no Mac).
-- **Conta grátis na [Apify](https://apify.com)**: o token vai no arquivo `.env` (modelo em [.env.exemplo](.env.exemplo)). É o que deixa o agente ler o Instagram público sem login.
+- **Conta grátis na [Apify](https://apify.com?fpr=klauslabs)**: o token vai no arquivo `.env` (modelo em [.env.exemplo](.env.exemplo)). É o que deixa o agente ler o Instagram público sem login.
 - **Plugin oficial `frontend-design`**: `/plugin install frontend-design@claude-plugins-official`
 - Para publicar: uma **VPS na Hostinger** (a aula usa a KVM 2, [link com 20% de desconto na primeira compra](https://www.hostinger.com/br?REFERRALCODE=OX4DIEGOR8B5)), um domínio seu e o plugin oficial da Hostinger (`/plugin install hostinger@claude-plugins-official`). Passo a passo em [3-deploy-hostinger/LEIA.md](3-deploy-hostinger/LEIA.md).
 
