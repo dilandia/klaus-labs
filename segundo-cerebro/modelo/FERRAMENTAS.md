@@ -1,4 +1,4 @@
-# FERRAMENTAS — o que usamos e onde fica cada coisa
+# FERRAMENTAS: o que usamos e onde fica cada coisa
 
 > NUNCA escreva senha, token ou chave de API aqui. Escreva só ONDE ela está guardada.
 

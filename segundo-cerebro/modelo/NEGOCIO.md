@@ -1,4 +1,4 @@
-# NEGÓCIO — o que é, para quem, e as regras da casa
+# NEGÓCIO: o que é, para quem, e as regras da casa
 
 > O agente usa este arquivo para falar e decidir como alguém de dentro do negócio.
 > Troque os exemplos entre [colchetes].

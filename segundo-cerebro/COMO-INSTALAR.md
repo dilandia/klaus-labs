@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/dilandia/klaus-labs/main/segundo-cerebro/segun
 
 Jeito manual: Settings → Skills → Local skills → adicione a pasta `segundo-cerebro` do zip.
 
-Dica: num time de agentes, aponte todos para a MESMA pasta. Todos passam a saber a mesma coisa.
+Dica: num time de agentes, instale a skill em cada agente e use UMA pasta só. No fim do "monta", o agente mostra o caminho da pasta; mande esse caminho para os outros agentes do time ("o cérebro fica na pasta tal; use sempre ela") e todos passam a saber a mesma coisa. Isso funciona quando os agentes rodam no mesmo computador ou na mesma VPS.
 
 ## Hermes Agent
 
@@ -28,8 +28,8 @@ Dica: num time de agentes, aponte todos para a MESMA pasta. Todos passam a saber
 ## Claude Code
 
 1. Copie a pasta `segundo-cerebro` (a da skill) para `~/.claude/skills/segundo-cerebro/` (Windows: `C:\Users\<você>\.claude\skills\segundo-cerebro\`).
-2. Crie uma pasta para o seu cérebro (ex.: `Documentos/meu-cerebro`), abra o Claude Code nela e peça "monta meu segundo cérebro".
-   Ou copie a pasta `modelo/` do zip, renomeie, e preencha os colchetes.
+2. Crie uma pasta vazia para o seu cérebro (ex.: `Documentos/meu-cerebro`), abra o Claude Code DENTRO dela e peça "monta meu segundo cérebro". Os arquivos ficam nessa pasta mesmo, sem subpasta.
+   Ou copie o conteúdo da pasta `modelo/` do zip para ela e peça "monta": o agente vê os [colchetes] e faz as perguntas para preencher. Se preferir, troque os colchetes na mão.
 3. O arquivo `CLAUDE.md` da pasta faz o Claude Code ler o cérebro sozinho toda vez que você abrir ali.
 4. Para usar o cérebro em QUALQUER pasta, adicione em `~/.claude/CLAUDE.md`:
    > No começo de toda sessão, leia C:\caminho\do\meu-cerebro\CEREBRO.md e siga. No fim, salve.
@@ -47,7 +47,7 @@ Os dois só dizem "leia CEREBRO.md". Depois peça "monta meu segundo cérebro".
 2. Em **Instruções**, cole o texto de `versoes/instrucoes-navegador.md`.
 3. Em **Arquivos**, suba `EU.md`, `NEGOCIO.md`, `AGORA.md`, `APRENDIZADOS.md` e `FERRAMENTAS.md` (pasta `modelo/`).
    Primeira vez? Suba só as instruções e peça "monta meu segundo cérebro". Ele entrevista você e devolve os arquivos prontos para você subir.
-4. Converse sempre DENTRO do projeto. No fim, peça "salva": ele entrega o AGORA.md novo e a sessão do dia. Substitua o AGORA.md nos arquivos do projeto.
+4. Converse sempre DENTRO do projeto. No fim, peça "salva": ele entrega o AGORA.md novo, a sessão do dia e, se houver, as regras novas. Substitua o AGORA.md e acrescente as regras novas no fim do APRENDIZADOS.md, nos arquivos do projeto.
 
 ## Claude.ai (Projetos)
 

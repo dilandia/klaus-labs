@@ -1,4 +1,4 @@
-# APRENDIZADOS — erros que não se repetem e jeitos certos de fazer
+# APRENDIZADOS: erros que não se repetem e jeitos certos de fazer
 
 > Cada vez que o dono corrigir o agente, ou algo der certo de um jeito que vale repetir, entra uma linha aqui.
 > Formato: a regra, a data e o motivo. Máximo 150 linhas.

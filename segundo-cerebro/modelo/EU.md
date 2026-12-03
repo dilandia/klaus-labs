@@ -1,4 +1,4 @@
-# EU — quem é o dono deste cérebro
+# EU: quem é o dono deste cérebro
 
 > O agente lê este arquivo no começo de toda conversa para saber com quem está falando.
 > Troque os exemplos entre [colchetes] pelos seus. Pode apagar o que não usar.
