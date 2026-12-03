@@ -8,7 +8,9 @@ O DeskcommCRM é um projeto open source (licença MIT) de **Rafael Melgaço** e 
 
 O CRM é gratuito. Você paga a VPS, o domínio e o uso da IA.
 
-Feito por **Diego Ramos**, especialista em inteligência artificial e desenvolvedor de agentes, dono do canal [@diegorgo no YouTube](https://www.youtube.com/channel/UCHXHRdd6Sp3Cd7poovCBbew) e fundador da Klaus Agência, uma agência de marketing que opera com IA. É o material da aula do canal sobre o CRM para WhatsApp.
+Feito por **Diego Ramos**, especialista em inteligência artificial e desenvolvedor de agentes, dono do canal [@diegorgo no YouTube](https://www.youtube.com/channel/UCHXHRdd6Sp3Cd7poovCBbew) e fundador da Klaus Agência, uma agência de marketing que opera com IA. É o material da [aula no YouTube](https://youtu.be/5nBVVTzzSYc).
+
+Aula completa: https://youtu.be/5nBVVTzzSYc
 
 ## O jeito mais fácil: o guia interativo
 
