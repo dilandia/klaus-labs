@@ -60,6 +60,16 @@ Funciona no OpenBot, Hermes, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Cl
 - Guia passo a passo: https://klauslabs.com.br/guia/site-com-ia/
 - Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/site-com-ia-video-09/LEIA-ME.md`
 
+### 6. CRM para WhatsApp com IA de graça na sua VPS
+
+[![CRM para WhatsApp com IA de graça na sua VPS](imagens/deskcomm-crm-video-10.jpg)](deskcomm-crm-video-10)
+
+**Um CRM com WhatsApp e agente de IA rodando no seu próprio servidor.** O DeskcommCRM, projeto open source de Rafael Melgaço, instalado numa VPS da Hostinger com o banco de dados dentro da própria VPS, por um comando ou pelo Claude Code. Vem com o guia interativo de 9 passos, o pedido para o Claude Code, os comandos de instalação, de fechar o cadastro e de backup diário, e um modelo de agente de atendimento para colar no CRM. O CRM é gratuito: você paga a VPS, o domínio e o uso da IA.
+
+- Pasta: [deskcomm-crm-video-10](deskcomm-crm-video-10)
+- Guia passo a passo: https://klauslabs.com.br/guia/crm-whatsapp/
+- Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/deskcomm-crm-video-10/LEIA-ME.md`
+
 ---
 
 ## Como usar com o seu agente (sem baixar nada)

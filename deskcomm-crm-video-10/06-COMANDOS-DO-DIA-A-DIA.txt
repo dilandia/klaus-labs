@@ -1,0 +1,23 @@
+# Comandos do dia a dia do DeskcommCRM. Copie só a linha do comando que precisar.
+# Todos rodam no terminal da VPS, menos o último.
+
+# Ver a senha do administrador de novo (passo 5)
+grep -E '^OWNER_(EMAIL|PASSWORD)=' /root/deskcommcrm/.runtime/admin-credentials
+
+# Ver se está tudo de pé
+cd /root/deskcommcrm && bash hostgator-setup-kit/healthcheck.sh
+
+# Atualizar para a versão nova (também dá pelo menu Nova versão do CRM)
+cd /root/deskcommcrm && bash hostgator-setup-kit/backup.sh && bash hostgator-setup-kit/update.sh
+
+# Backup na hora
+cd /root/deskcommcrm && bash hostgator-setup-kit/backup.sh
+
+# Esqueci a senha (troque pelo e-mail da conta)
+cd /root/deskcommcrm && bash hostgator-setup-kit/reset-password.sh voce@suaempresa.com.br
+
+# Perdi o celular da verificação em duas etapas
+cd /root/deskcommcrm && bash hostgator-setup-kit/reset-mfa.sh voce@suaempresa.com.br
+
+# Levar uma cópia do backup para o seu computador (este roda no PowerShell ou Terminal do SEU computador, não na VPS)
+scp -r root@SEU_IP:/root/deskcommcrm/backups ./backup-crm

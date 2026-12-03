@@ -1,0 +1,6 @@
+Instale o DeskcommCRM nesta VPS da Hostinger com o Supabase rodando dentro da própria VPS (não use o Supabase da nuvem). Clone https://github.com/melgarafael/DeskcommCRM em /root/deskcommcrm e siga o guia do próprio repositório para o Supabase local (.agents/skills/deskcomm-instalar/references/supabase-local.md), usando o ubuntu-production-installer.sh.
+
+Domínio: crm.suaempresa.com.br
+E-mail do administrador: voce@suaempresa.com.br (crie o .runtime/admin-credentials com esse e-mail antes de instalar, como o guia explica)
+
+Antes de instalar, confira a memória, o disco e se o domínio já aponta para o IP desta VPS. Configure também o firewall: confira qual porta do SSH está em uso e libere ela, a 80 e a 443 antes de ativar, para eu não perder o acesso ao servidor. Nunca apague a pasta .runtime. Resolva os erros você mesmo e me explique em português simples o que está fazendo. No fim, me mostre o endereço do CRM, o e-mail e a senha do administrador.

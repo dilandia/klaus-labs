@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM grátis com WhatsApp e IA na sua VPS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: bancada escura de laboratório (identidade Klaus Labs). Uma coluna de passos numerados,
+   cada passo é uma "amostra" com etiqueta mono; blocos de comando em vidro carvão; tabela de erros no fim. */
+:root{
+  --bg:#0F1012; --panel:#1B1D21; --line:#2A2D33; --fg:#EFE9DF; --muted:#8C929B;
+  --brasa:#E8641C; --ambar:#F5A04A; --ok:#5FB37A; --code-bg:#141518;
+  --display:"Archivo","Arial Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#EFE9DF; --panel:#F8F4EC; --line:#D9D1C4; --fg:#1B1D21; --muted:#5C6168;
+  --brasa:#C9500F; --ambar:#A8620F; --ok:#2F7D4A; --code-bg:#1B1D21; color-scheme:light } }
+:root[data-theme="light"]{
+  --bg:#EFE9DF; --panel:#F8F4EC; --line:#D9D1C4; --fg:#1B1D21; --muted:#5C6168;
+  --brasa:#C9500F; --ambar:#A8620F; --ok:#2F7D4A; --code-bg:#1B1D21; color-scheme:light }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--brasa)}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}
+
+header{padding-block:48px 28px;display:grid;gap:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kl{width:44px;height:44px;border:2px solid var(--brasa);position:relative;display:grid;place-items:center;
+  font:900 18px/1 var(--display);font-stretch:125%;color:var(--fg)}
+.kl small{position:absolute;top:3px;right:4px;font:600 8px/1 var(--mono);color:var(--brasa)}
+h1{font:850 clamp(34px,7vw,60px)/1.02 var(--display);font-stretch:125%;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brasa)}
+.lede{color:var(--muted);max-width:64ch;margin:0;font-size:17px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:13px 16px;text-decoration:none;border:1px solid var(--brasa)}
+.btn.solid{background:var(--brasa);color:#0F1012}
+.btn.ghost{color:var(--fg);border-color:var(--line)}
+.btn:hover{filter:brightness(1.1)}
+.progress{display:flex;align-items:center;gap:12px;font:600 13px/1 var(--mono);color:var(--muted)}
+.bar{flex:1;max-width:260px;height:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brasa);transition:width .3s}
+
+h2{font:850 26px/1.1 var(--display);font-stretch:118%;margin:56px 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px}
+
+/* O que você precisa */
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.need{background:var(--panel);border:1px solid var(--line);padding:16px;display:grid;gap:6px;align-content:start}
+.need .tag{color:var(--brasa)}
+.need h3{margin:0;font:700 16px/1.3 var(--body)}
+.need p{margin:0;color:var(--muted);font-size:14px}
+
+/* Comparação */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side{border:1px solid var(--line);padding:16px 18px;display:grid;gap:8px;align-content:start}
+.side.ours{border-color:var(--brasa);background:color-mix(in srgb,var(--brasa) 7%,var(--panel))}
+.side h3{margin:0;font:700 16px/1.3 var(--body)}
+.side ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.side .tag{color:var(--muted)}
+.side.ours .tag{color:var(--brasa)}
+
+/* Seus dados */
+.fill{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--brasa);padding:18px 20px;display:grid;gap:14px}
+.fill .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px}
+.field label{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input{font:15px/1.3 var(--mono);color:var(--fg);background:var(--code-bg);border:1px solid var(--line);padding:11px 12px;width:100%}
+.field input:focus{border-color:var(--brasa);outline:none}
+.fill p{margin:0;color:var(--muted);font-size:14px}
+.status{font:600 12px/1.3 var(--mono)}
+.status.okk{color:var(--ok)} .status.pend{color:var(--ambar)}
+
+.warn{margin-top:20px;display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--ambar);background:var(--panel)}
+.warn b{font:600 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ambar)}
+.warn p{margin:0}
+
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;scroll-margin-top:16px}
+.step.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.num{font:850 30px/1 var(--display);font-stretch:125%;color:var(--brasa);min-width:44px}
+.step.done .num{color:var(--ok)}
+.body{min-width:0;display:grid;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.head h3{margin:0;font:700 19px/1.3 var(--body)}
+.tag{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+label.check{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--mono);color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+label.check input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.body p,.body ul{margin:0}
+.body ul{padding-left:20px;display:grid;gap:4px}
+.path{overflow-wrap:anywhere;font:600 14px/1.4 var(--mono);color:var(--fg);background:color-mix(in srgb,var(--brasa) 14%,transparent);padding:1px 6px}
+code.i{font:14px var(--mono);background:var(--code-bg);color:#EFE9DF;padding:1px 6px;word-break:break-word}
+.alt{display:grid;gap:10px;margin-top:6px;padding:16px;border:1px dashed var(--brasa)}
+.alt .tag{color:var(--brasa);font-size:12px}
+.code pre.wraptext{white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:14px;line-height:1.6}
+.cta{display:grid;gap:8px;justify-items:start;padding:16px;border:1px solid var(--brasa);background:color-mix(in srgb,var(--brasa) 9%,transparent)}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--brasa);color:#0F1012;text-decoration:none;
+  font:850 18px/1.1 var(--display);font-stretch:112%;padding:16px 22px;box-shadow:0 0 0 0 color-mix(in srgb,var(--brasa) 55%,transparent);animation:pulse 2.4s ease-out infinite}
+.cta-btn:hover{filter:brightness(1.1)}
+.cta-btn span{transition:transform .2s}
+.cta-btn:hover span{transform:translateX(4px)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brasa) 55%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@media (prefers-reduced-motion:reduce){.cta-btn{animation:none}}
+.done-when{font:13px/1.5 var(--mono);color:var(--ok);border-top:1px dashed var(--line);padding-top:10px}
+
+.code{position:relative;background:var(--code-bg);border:1px solid var(--line);min-width:0}
+.code pre{margin:0;padding:16px;padding-right:96px;overflow:auto;max-height:380px;font:13px/1.55 var(--mono);color:#EFE9DF;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  background:var(--brasa);color:#0F1012;border:0;padding:9px 12px;cursor:pointer}
+.copy:hover{filter:brightness(1.1)}
+.copy.ok{background:var(--ok)}
+.meta{font:12px/1.5 var(--mono);color:var(--muted)}
+.code .v{color:var(--ambar)}
+
+.cmds{display:grid;gap:12px}
+.cmds>*,.cmd-row>*,.needs>*,.compare>*{min-width:0}
+.cmd-row{display:grid;gap:6px}
+.cmd-row .tag{color:var(--fg)}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
+td:first-child{font:13px/1.5 var(--mono);color:var(--ambar);width:38%;word-break:break-word}
+tr:last-child td{border-bottom:0}
+
+details{background:var(--panel);border:1px solid var(--line);padding:0 18px}
+details+details{margin-top:8px}
+summary{cursor:pointer;list-style:none;padding:14px 0;font:600 16px/1.4 var(--body);display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 18px/1 var(--mono);color:var(--brasa)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 14px;color:var(--muted)}
+
+.credit{margin-top:40px;padding:16px 18px;border:1px dashed var(--line);font-size:14px;color:var(--muted)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px/1.4 var(--mono);color:var(--muted)}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);font:12px var(--mono);padding:6px 10px;cursor:pointer}
+@media (max-width:620px){ .compare,.fill .row{grid-template-columns:1fr} }
+@media (max-width:520px){ .step{grid-template-columns:minmax(0,1fr)} .num{font-size:24px} .code pre{padding-right:16px;padding-top:48px} }
+@media (prefers-reduced-motion:reduce){ .bar i{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="kl">KL<small>01</small></span>Klaus Labs · Aula CRM grátis</div>
+  <h1>Da VPS ao primeiro atendimento: <em>CRM com WhatsApp e IA</em></h1>
+  <p class="lede">Você vai instalar o DeskcommCRM, um CRM open source com WhatsApp e agente de IA, numa VPS da Hostinger. O banco de dados (Supabase) roda dentro da sua própria VPS: sem conta no Supabase, sem token e sem limite de plano grátis. São 9 passos e um comando de instalação.</p>
+  <div class="hero-actions">
+    <a class="btn solid" href="#seus-dados">Começar a instalação</a>
+    <a class="btn ghost" href="https://www.hostinger.com/br?REFERRALCODE=OX4DIEGOR8B5" target="_blank" rel="noopener">Contratar a VPS na Hostinger</a>
+  </div>
+  <div class="progress"><span id="count">0 de 9</span><div class="bar"><i id="fill"></i></div></div>
+</header>
+
+<h2>Antes de começar</h2>
+<p class="sub">O sistema é gratuito. Você paga só a hospedagem, o domínio e o uso da IA.</p>
+<div class="needs">
+  <div class="need"><span class="tag">01 · Servidor</span><h3>VPS com 8 GB de RAM</h3><p>Na Hostinger, o plano KVM 2. Com o banco dentro da VPS, 4 GB é o mínimo e fica apertado.</p></div>
+  <div class="need"><span class="tag">02 · Endereço</span><h3>Um domínio seu</h3><p>Pode ser um subdomínio, como crm.suaempresa.com.br. Dá para comprar na própria Hostinger.</p></div>
+  <div class="need"><span class="tag">03 · WhatsApp</span><h3>Celular com o número</h3><p>Para ler o QR code e conectar o WhatsApp que vai atender.</p></div>
+  <div class="need"><span class="tag">04 · Opcional</span><h3>Chave de IA</h3><p>OpenRouter, Anthropic ou OpenAI. Só precisa no passo 8, depois do CRM no ar.</p></div>
+</div>
+
+<h2>Por que o banco fica na sua VPS</h2>
+<p class="sub">O projeto original sugere o Supabase da nuvem. Aqui usamos o instalador oficial do próprio projeto que coloca o Supabase dentro da VPS.</p>
+<div class="compare">
+  <div class="side"><span class="tag">Supabase da nuvem</span><h3>O caminho do site original</h3>
+    <ul><li>Criar conta no Supabase e um token de acesso</li><li>Plano grátis com limite de espaço e sem backup automático</li><li>Projeto grátis parado pode ser pausado</li><li>Seus dados ficam na conta de outra empresa</li></ul></div>
+  <div class="side ours"><span class="tag">Supabase na sua VPS</span><h3>O caminho desta aula</h3>
+    <ul><li>Nenhuma conta extra: só a VPS e o domínio</li><li>O instalador pergunta só o domínio e gera todas as senhas</li><li>Backup diário automático (passo 9), com banco, arquivos e WhatsApp</li><li>Tudo no seu servidor</li></ul></div>
+</div>
+
+<h2 id="seus-dados">Seus dados</h2>
+<p class="sub">Preencha aqui uma vez. Os comandos da página já saem com o seu domínio e o seu e-mail.</p>
+<div class="fill">
+  <div class="row">
+    <div class="field"><label for="in-dom">Endereço do CRM (sem https://)</label><input id="in-dom" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="crm.suaempresa.com.br"></div>
+    <div class="field"><label for="in-mail">Seu e-mail (login do administrador)</label><input id="in-mail" type="email" autocomplete="email" spellcheck="false" placeholder="voce@suaempresa.com.br"></div>
+  </div>
+  <div class="field"><label for="in-ip">IP da sua VPS (opcional, para o backup no passo 9)</label><input id="in-ip" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="123.45.67.89"></div>
+  <p id="fill-status" class="status pend">Ainda faltam o endereço e o e-mail.</p>
+  <p>Nada do que você digita sai deste navegador. Fica salvo só aqui, junto com o progresso.</p>
+</div>
+
+<h2>Passo a passo</h2>
+<p class="sub">Marque cada passo ao terminar. O progresso fica salvo neste navegador.</p>
+
+<ol class="steps">
+  <li class="step" id="passo-1" data-id="s1"><div class="num">1</div><div class="body">
+    <div class="head"><h3>Contrate a VPS</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>Na Hostinger, escolha a <b>VPS KVM 2</b> (8 GB de RAM). Quando ela pedir o sistema operacional, escolha <b>Ubuntu 24.04</b> puro, sem painel e sem aplicativo. Crie a senha do root e guarde.</p>
+    <div class="cta">
+      <a class="cta-btn" href="https://www.hostinger.com/br?REFERRALCODE=OX4DIEGOR8B5" target="_blank" rel="noopener">Contratar a VPS na Hostinger <span aria-hidden="true">→</span></a>
+      <p class="meta">Link de indicação: conta nova na Hostinger ganha desconto. Escolha o plano <b>KVM 2</b>.</p>
+    </div>
+    <p>No painel, anote o <b>IP da VPS</b> (aparece na visão geral do servidor).</p>
+    <p class="meta">Já tem uma VPS com Ubuntu e 8 GB livres, de qualquer empresa? Pode usar.</p>
+    <p class="done-when">Tudo certo quando: a VPS aparece como ativa e você tem o IP e a senha do root.</p>
+  </div></li>
+
+  <li class="step" id="passo-2" data-id="s2"><div class="num">2</div><div class="body">
+    <div class="head"><h3>Aponte o domínio para a VPS</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>No lugar onde o domínio está (Hostinger, Registro.br, Cloudflare...), abra a zona de DNS e crie um registro:</p>
+    <ul>
+      <li>Tipo <b>A</b></li>
+      <li>Nome <b>crm</b> (ou <b>@</b> se o CRM vai ficar no domínio principal)</li>
+      <li>Valor: o <b>IP da VPS</b></li>
+    </ul>
+    <p>Domínio na Hostinger: <span class="path">Domínios › seu domínio › DNS / Nameservers</span>. Se já existir um registro A com o mesmo nome, edite em vez de criar outro.</p>
+    <p class="meta">Na Cloudflare, deixe a nuvem cinza (Somente DNS). Com a nuvem laranja o cadeado do HTTPS não sai. Depois que o CRM estiver no ar, você pode ligar.</p>
+    <p class="done-when">Tudo certo quando: o comando do passo 4 confirma o DNS sozinho. Se não confirmar, espere uns minutos e rode de novo.</p>
+  </div></li>
+
+  <li class="step" id="passo-3" data-id="s3"><div class="num">3</div><div class="body">
+    <div class="head"><h3>Abra o terminal da VPS</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>Jeito mais fácil: no painel da Hostinger, abra a VPS e clique em <b>Terminal do navegador</b>.</p>
+    <p>Ou pelo seu computador: no Windows abra o <b>PowerShell</b>, no Mac o <b>Terminal</b>, e cole:</p>
+    <div class="code"><button class="copy" type="button" data-target="cmd-ssh">Copiar</button><pre id="cmd-ssh">ssh root@<span class="v" data-v="ip">SEU_IP</span></pre></div>
+    <p class="meta">A senha não aparece enquanto você digita. É normal: digite e aperte Enter. Na primeira vez ele pergunta se confia no servidor: escreva yes.</p>
+    <p class="done-when">Tudo certo quando: a linha do terminal começa com root@.</p>
+  </div></li>
+
+  <li class="step" id="passo-4" data-id="s4"><div class="num">4</div><div class="body">
+    <div class="head"><h3>Cole o comando de instalação</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>Confira se preencheu <a href="#seus-dados">seus dados</a> lá em cima. Depois copie e cole o bloco inteiro no terminal.</p>
+    <div class="code"><button class="copy" type="button" data-target="cmd-install">Copiar</button><pre id="cmd-install">cat &gt; /root/instalar-crm.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+set -e
+DOMINIO="<span class="v" data-v="dom">crm.suaempresa.com.br</span>"
+EMAIL="<span class="v" data-v="mail">voce@suaempresa.com.br</span>"
+case "$DOMINIO $EMAIL" in *suaempresa*) echo "PARE: preencha seu endereco e e-mail no topo do guia e copie de novo."; exit 1;; esac
+
+echo "== 1/4 Conferindo o DNS de $DOMINIO =="
+IP_DNS=$(getent ahostsv4 "$DOMINIO" | awk 'NR==1{print $1}')
+echo "IPs desta VPS: $(hostname -I) | $DOMINIO aponta para: ${IP_DNS:-nada}"
+if [ -z "$IP_DNS" ] || ! hostname -I | tr ' ' '\n' | grep -qx "$IP_DNS"; then
+  echo "PARE: o dominio ainda nao aponta para esta VPS (passo 2). Na Cloudflare, nuvem cinza."
+  echo "Espere uns minutos e rode de novo: bash /root/instalar-crm.sh"
+  exit 1
+fi
+
+echo "== 2/4 Baixando o DeskcommCRM =="
+apt-get update -qq &amp;&amp; apt-get install -y -qq git &gt;/dev/null
+cd /root
+[ -d deskcommcrm ] || git clone https://github.com/melgarafael/DeskcommCRM.git deskcommcrm
+cd deskcommcrm
+
+echo "== 3/4 Criando o seu login de administrador =="
+mkdir -p .runtime &amp;&amp; chmod 700 .runtime
+if [ ! -f .runtime/admin-credentials ]; then
+  ( umask 077; printf 'OWNER_EMAIL=%s\nOWNER_PASSWORD=%s\n' "$EMAIL" "$(openssl rand -hex 12)" &gt; .runtime/admin-credentials )
+fi
+
+echo "== 4/4 Instalando Docker, Supabase e o CRM (demora: sao uns 9 GB para baixar) =="
+bash ubuntu-production-installer.sh --domain "$DOMINIO"
+
+echo
+echo "================ SEU ACESSO ================"
+echo "Endereco: https://$DOMINIO"
+grep -E '^OWNER_(EMAIL|PASSWORD)=' /root/deskcommcrm/.runtime/admin-credentials
+echo "============================================"
+EOF
+bash /root/instalar-crm.sh</pre></div>
+    <p>O comando confere se o domínio já aponta para a VPS, baixa o projeto, instala o Docker, sobe o Supabase dentro da VPS, gera todas as senhas, tira o certificado HTTPS e liga o CRM. Você não precisa responder nada.</p>
+    <p class="meta">A conexão caiu no meio? Entre de novo (passo 3) e rode <code class="i">bash /root/instalar-crm.sh</code>. Ele continua de onde parou e não apaga nada.</p>
+    <p class="done-when">Tudo certo quando: aparece o quadro SEU ACESSO com endereço, e-mail e senha. Anote a senha.</p>
+
+    <div class="alt">
+      <span class="tag">Ou: deixe o Claude Code instalar por você</span>
+      <p>Em vez do comando acima, você instala o Claude Code na VPS e ele faz a instalação conversando com você. Precisa de uma assinatura paga do Claude (Pro ou Max).</p>
+      <p><b>a)</b> Instale o Claude Code e abra:</p>
+      <div class="code"><button class="copy" type="button" data-target="cc-install">Copiar</button><pre id="cc-install">curl -fsSL https://claude.ai/install.sh | bash &amp;&amp; echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc &amp;&amp; export PATH="$HOME/.local/bin:$PATH" &amp;&amp; claude</pre></div>
+      <p><b>b)</b> Faça o login: escolha a conta com assinatura. Como a VPS não tem navegador, ele mostra um link. Copie (tecla <code class="i">c</code>), abra no seu navegador, autorize e cole o código de volta no terminal.</p>
+      <p><b>c)</b> Cole este pedido. Ele já sai com o seu domínio e e-mail:</p>
+      <div class="code"><button class="copy" type="button" data-target="cc-prompt">Copiar</button><pre id="cc-prompt" class="wraptext">Instale o DeskcommCRM nesta VPS da Hostinger com o Supabase rodando dentro da própria VPS (não use o Supabase da nuvem). Clone https://github.com/melgarafael/DeskcommCRM em /root/deskcommcrm e siga o guia do próprio repositório para o Supabase local (.agents/skills/deskcomm-instalar/references/supabase-local.md), usando o ubuntu-production-installer.sh.
+
+Domínio: <span class="v" data-v="dom">crm.suaempresa.com.br</span>
+E-mail do administrador: <span class="v" data-v="mail">voce@suaempresa.com.br</span> (crie o .runtime/admin-credentials com esse e-mail antes de instalar, como o guia explica)
+
+Antes de instalar, confira a memória, o disco e se o domínio já aponta para o IP desta VPS. Configure também o firewall: confira qual porta do SSH está em uso e libere ela, a 80 e a 443 antes de ativar, para eu não perder o acesso ao servidor. Nunca apague a pasta .runtime. Resolva os erros você mesmo e me explique em português simples o que está fazendo. No fim, me mostre o endereço do CRM, o e-mail e a senha do administrador.</pre></div>
+      <p class="meta">Depois que ele terminar, siga do passo 5 em diante. Para sair do Claude Code, digite /exit.</p>
+    </div>
+  </div></li>
+
+  <li class="step" id="passo-5" data-id="s5"><div class="num">5</div><div class="body">
+    <div class="head"><h3>Entre no CRM</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>Abra <b>https://<span class="v-inline" data-v="dom">crm.suaempresa.com.br</span></b> no navegador, entre com o e-mail e a senha do quadro e siga o onboarding.</p>
+    <p>Perdeu a senha do quadro? Rode na VPS:</p>
+    <div class="code"><button class="copy" type="button" data-target="cmd-pass">Copiar</button><pre id="cmd-pass">grep -E '^OWNER_(EMAIL|PASSWORD)=' /root/deskcommcrm/.runtime/admin-credentials</pre></div>
+    <p class="meta">Para trocar a senha depois e ligar a verificação em duas etapas: Configurações › Segurança.</p>
+    <p class="done-when">Tudo certo quando: você está dentro do CRM com o cadeado no endereço.</p>
+  </div></li>
+
+  <li class="step" id="passo-6" data-id="s6"><div class="num">6</div><div class="body">
+    <div class="head"><h3>Feche o cadastro para estranhos</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>Recém-instalado, qualquer pessoa que abrir o seu endereço consegue criar uma conta. Para um CRM da sua empresa, deixe só por convite:</p>
+    <ul>
+      <li>Abra <span class="path">https://<span class="v-inline" data-v="dom">crm.suaempresa.com.br</span>/admin/cadastro</span>, escolha <b>só convite</b> e salve.</li>
+      <li>Depois rode na VPS o comando abaixo. É ele que leva a escolha até o Supabase.</li>
+    </ul>
+    <div class="code"><button class="copy" type="button" data-target="cmd-signup">Copiar</button><pre id="cmd-signup">cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/update.sh</pre></div>
+    <p class="done-when">Tudo certo quando: a tela de cadastro não mostra mais o aviso de troca pendente.</p>
+  </div></li>
+
+  <li class="step" id="passo-7" data-id="s7"><div class="num">7</div><div class="body">
+    <div class="head"><h3>Conecte o WhatsApp</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>No CRM, abra a área do <b>WhatsApp</b> para aparecer o QR code. No celular: <span class="path">WhatsApp › Aparelhos conectados › Conectar um aparelho</span> e aponte para a tela.</p>
+    <p class="meta">O QR expira rápido. Se sumir, clique em gerar um novo.</p>
+    <p class="done-when">Tudo certo quando: você manda uma mensagem de outro número e ela aparece no CRM.</p>
+  </div></li>
+
+  <li class="step" id="passo-8" data-id="s8"><div class="num">8</div><div class="body">
+    <div class="head"><h3>Ligue o agente de IA</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>A IA vem desligada. Pegue uma chave em um destes:</p>
+    <ul>
+      <li><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (um saldo, vários modelos)</li>
+      <li><a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a> (Claude)</li>
+      <li><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a> (serve também para áudio e base de conhecimento)</li>
+    </ul>
+    <p>No CRM, cadastre a chave em <span class="path">IA › Credenciais</span>. Depois crie o agente em <span class="path">Agente de IA › Agentes</span>: nome, instruções, tom de voz e base de conhecimento.</p>
+    <p class="done-when">Tudo certo quando: você conversa com o agente pelo WhatsApp de teste e ele responde certo antes de ir para cliente.</p>
+  </div></li>
+
+  <li class="step" id="passo-9" data-id="s9"><div class="num">9</div><div class="body">
+    <div class="head"><h3>Ligue o backup diário</h3><label class="check"><input type="checkbox"> feito</label></div>
+    <p>Como o banco está na sua VPS, o backup é seu. Este comando faz um backup agora e agenda um todo dia às 3h (banco, arquivos anexados e sessão do WhatsApp). Ele guarda os 14 últimos e apaga os mais velhos sozinho.</p>
+    <div class="code"><button class="copy" type="button" data-target="cmd-backup">Copiar</button><pre id="cmd-backup">cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/backup.sh &amp;&amp; \
+( crontab -l 2&gt;/dev/null | grep -v 'hostgator-setup-kit/backup.sh'; \
+  echo '0 3 * * * cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/backup.sh &gt;&gt; /root/backup-crm.log 2&gt;&amp;1' ) | crontab - &amp;&amp; \
+echo "Backup diario agendado:" &amp;&amp; crontab -l | grep backup.sh</pre></div>
+    <p>Uma vez por semana, leve uma cópia para o seu computador. Se a VPS sumir, o backup que está nela some junto. No PowerShell ou Terminal do <b>seu computador</b>:</p>
+    <div class="code"><button class="copy" type="button" data-target="cmd-scp">Copiar</button><pre id="cmd-scp">scp -r root@<span class="v" data-v="ip">SEU_IP</span>:/root/deskcommcrm/backups ./backup-crm</pre></div>
+    <p class="done-when">Tudo certo quando: aparece "Backup diario agendado" e a pasta backup-crm chega no seu computador.</p>
+  </div></li>
+</ol>
+
+<h2>Comandos do dia a dia</h2>
+<p class="sub">Todos rodam no terminal da VPS (passo 3).</p>
+<div class="cmds">
+  <div class="cmd-row"><span class="tag">Ver se está tudo de pé</span>
+    <div class="code"><button class="copy" type="button" data-target="m1">Copiar</button><pre id="m1">cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/healthcheck.sh</pre></div></div>
+  <div class="cmd-row"><span class="tag">Atualizar para a versão nova (também dá pelo menu Nova versão do CRM)</span>
+    <div class="code"><button class="copy" type="button" data-target="m2">Copiar</button><pre id="m2">cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/backup.sh &amp;&amp; bash hostgator-setup-kit/update.sh</pre></div></div>
+  <div class="cmd-row"><span class="tag">Backup na hora</span>
+    <div class="code"><button class="copy" type="button" data-target="m3">Copiar</button><pre id="m3">cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/backup.sh</pre></div></div>
+  <div class="cmd-row"><span class="tag">Esqueci a senha (troque pelo e-mail da conta)</span>
+    <div class="code"><button class="copy" type="button" data-target="m4">Copiar</button><pre id="m4">cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/reset-password.sh <span class="v" data-v="mail">voce@suaempresa.com.br</span></pre></div></div>
+  <div class="cmd-row"><span class="tag">Perdi o celular da verificação em duas etapas</span>
+    <div class="code"><button class="copy" type="button" data-target="m5">Copiar</button><pre id="m5">cd /root/deskcommcrm &amp;&amp; bash hostgator-setup-kit/reset-mfa.sh <span class="v" data-v="mail">voce@suaempresa.com.br</span></pre></div></div>
+</div>
+<div class="warn">
+  <b>Não apague a pasta .runtime</b>
+  <p>O banco e os arquivos ficam em <code class="i">/root/deskcommcrm/.runtime</code>. Apagar essa pasta, ou reinstalar o sistema operacional da VPS pelo painel, apaga o CRM inteiro. Antes de qualquer mexida grande, faça backup e leve a cópia para o computador.</p>
+</div>
+
+<h2>Deu erro? Procure aqui</h2>
+<p class="sub">Procure a mensagem que apareceu no terminal.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Mensagem ou sintoma</th><th>O que fazer</th></tr></thead>
+  <tbody>
+    <tr><td>PARE: o dominio ainda nao aponta para esta VPS</td><td>Confira o registro A do passo 2 (nome e IP). Na Cloudflare, nuvem cinza. DNS pode levar alguns minutos: espere e rode <code class="i">bash /root/instalar-crm.sh</code>.</td></tr>
+    <tr><td>PARE: preencha seu endereco e e-mail</td><td>Preencha <a href="#seus-dados">seus dados</a> no topo, copie o passo 4 de novo e cole.</td></tr>
+    <tr><td>exige pelo menos 4 GB de RAM</td><td>A VPS é pequena demais para o banco dentro dela. Faça upgrade para a KVM 2 no painel da Hostinger e rode de novo.</td></tr>
+    <tr><td>Fala da porta 8000 ocupada</td><td>A VPS veio com um painel instalado (Coolify, por exemplo). O mais simples: reinstale com Ubuntu 24.04 puro. Se quiser manter o painel, rode <code class="i">API_GW_HTTP_PORT=8001 bash /root/instalar-crm.sh</code>.</td></tr>
+    <tr><td>Site abre sem cadeado ou não abre</td><td>Quase sempre é DNS (passo 2) ou firewall. Se você ligou o firewall da Hostinger, libere as portas 22, 80 e 443. Depois rode <code class="i">bash /root/instalar-crm.sh</code> de novo.</td></tr>
+    <tr><td>A conexão caiu no meio da instalação</td><td>Entre de novo e rode <code class="i">bash /root/instalar-crm.sh</code>. Ele continua sem gerar senhas novas.</td></tr>
+    <tr><td>Abre o site mas o login não entra</td><td>Rode o comando "Ver se está tudo de pé". Se apontar o Supabase parado, rode <code class="i">bash /root/instalar-crm.sh</code> de novo.</td></tr>
+    <tr><td>"Esqueci a senha" não manda e-mail</td><td>Sem um servidor de e-mail (SMTP) configurado, o CRM não envia e-mail. Use o comando de troca de senha acima, ou configure o SMTP em /admin/email e rode o update.sh.</td></tr>
+    <tr><td>Servidor lento</td><td>Veja a memória com <code class="i">free -m</code>. Com menos de 8 GB, faça upgrade do plano.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Perguntas</h2>
+<details><summary>Quanto custa por mês?</summary><p>O CRM é gratuito e open source. Você paga a VPS, o domínio (por ano) e o consumo da chave de IA, que depende de quantas conversas o agente atende.</p></details>
+<details><summary>Posso usar uma VPS que não é da Hostinger?</summary><p>Pode, desde que seja Ubuntu com 8 GB de RAM e uns 40 GB livres em disco. Os comandos são os mesmos. O passo 3 muda só no nome do botão do painel.</p></details>
+<details><summary>Dá para colocar outros sistemas na mesma VPS?</summary><p>Dá, mas este CRM usa as portas 80 e 443 com o próprio servidor de HTTPS dele. Numa VPS que já tem outro site ou painel nessas portas, comece por uma VPS só para o CRM.</p></details>
+<details><summary>Posso usar o Supabase da nuvem em vez do local?</summary><p>Pode. Esse é o caminho do guia original do projeto, em deskcomm.com.br/instalar. Esta aula usa o banco na VPS para você não depender de mais uma conta.</p></details>
+<details><summary>Como restauro um backup?</summary><p>O projeto tem um script de restauração (hostgator-setup-kit/restore.sh), mas ele exige um banco vazio. Não faça uma instalação nova por cima antes. Se precisar restaurar, peça ajuda na comunidade com o print do erro.</p></details>
+<details><summary>Travei em um passo que não está aqui</summary><p>Mande o print do terminal na comunidade gratuita: <a href="https://klauslabs.com.br/grupo" target="_blank" rel="noopener">klauslabs.com.br/grupo</a>.</p></details>
+
+<div class="credit">O DeskcommCRM é um projeto open source (licença MIT) de Rafael Melgaço e comunidade. Este guia é da Klaus Labs e usa o instalador oficial do projeto (<code class="i">ubuntu-production-installer.sh</code>), que coloca o Supabase dentro da VPS.</div>
+
+<h2>Continue aprendendo</h2>
+<p class="sub">Mais aulas de agentes de IA no canal: <a href="https://www.youtube.com/@diegorgo" target="_blank" rel="noopener">youtube.com/@diegorgo</a></p>
+
+<footer><span>Klaus Labs · klauslabs.com.br/grupo</span><button class="reset" type="button" id="reset">Desmarcar tudo</button></footer>
+</div>
+
+<script>
+(function(){
+  var KEY='kl-deskcomm-crm-v1', state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  state.steps=state.steps||{}; state.data=state.data||{};
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+  /* Progresso */
+  var boxes=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+  function render(){
+    var n=0;
+    boxes.forEach(function(b){ var li=b.closest('.step'); var on=!!state.steps[li.dataset.id]; b.checked=on; li.classList.toggle('done',on); if(on)n++; });
+    document.getElementById('count').textContent=n+' de '+boxes.length;
+    document.getElementById('fill').style.width=(n/boxes.length*100)+'%';
+  }
+  boxes.forEach(function(b){ b.addEventListener('change',function(){ state.steps[b.closest('.step').dataset.id]=b.checked; save(); render(); }); });
+  document.getElementById('reset').addEventListener('click',function(){ state.steps={}; save(); render(); });
+
+  /* Seus dados: preenchem os comandos */
+  var DEF={dom:'crm.suaempresa.com.br',mail:'voce@suaempresa.com.br',ip:'SEU_IP'};
+  var CLEAN={
+    dom:function(v){ return v.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/[^a-z0-9.-]/g,''); },
+    mail:function(v){ return v.trim().replace(/[^A-Za-z0-9._%+@-]/g,''); },
+    ip:function(v){ return v.trim().replace(/[^0-9.]/g,''); }
+  };
+  var inputs={dom:document.getElementById('in-dom'),mail:document.getElementById('in-mail'),ip:document.getElementById('in-ip')};
+  function apply(){
+    Object.keys(inputs).forEach(function(k){
+      var v=CLEAN[k](state.data[k]||'');
+      document.querySelectorAll('[data-v="'+k+'"]').forEach(function(el){ el.textContent=v||DEF[k]; });
+    });
+    var okDom=/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(CLEAN.dom(state.data.dom||''));
+    var okMail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CLEAN.mail(state.data.mail||''));
+    var st=document.getElementById('fill-status');
+    if(okDom&&okMail){ st.textContent='Pronto. Os comandos abaixo já estão com os seus dados.'; st.className='status okk'; }
+    else { st.textContent='Ainda falta'+(!okDom&&!okMail?'m o endereço e o e-mail.':(!okDom?' o endereço do CRM.':' o e-mail.')); st.className='status pend'; }
+  }
+  Object.keys(inputs).forEach(function(k){
+    inputs[k].value=state.data[k]||'';
+    inputs[k].addEventListener('input',function(){ state.data[k]=inputs[k].value; save(); apply(); });
+  });
+
+  /* Copiar */
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=document.getElementById(btn.dataset.target), text=pre.textContent;
+      function done(){ btn.textContent='Copiado'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent='Copiar'; btn.classList.remove('ok'); },1800); }
+      function fallback(){ var r=document.createRange(); r.selectNodeContents(pre); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Selecionado: Ctrl+C'; }
+      try{ navigator.clipboard.writeText(text).then(done,fallback); }catch(e){ fallback(); }
+    });
+  });
+
+  apply(); render();
+})();
+</script>
+</body>
+</html>
