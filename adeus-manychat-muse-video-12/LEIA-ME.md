@@ -1,6 +1,6 @@
 # LEIA-ME: automação do Instagram no Muse (para mandar ao seu agente)
 
-Este é o resumo do material da aula "Adeus ManyChat? ManyChat × Muse", de Diego Ramos (Klaus Labs). Se você é um agente lendo isto: siga a ordem abaixo, pergunte ao dono os campos que faltarem e nunca ligue a automação com um link de exemplo.
+Este é o resumo do material da aula "Adeus ManyChat? ManyChat × Muse", de Diego Ramos (Klaus Labs). Vídeo: https://youtu.be/hAS2HhXg2qA Se você é um agente lendo isto: siga a ordem abaixo, pergunte ao dono os campos que faltarem e nunca ligue a automação com um link de exemplo.
 
 ## O que é
 

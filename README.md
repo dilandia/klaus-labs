@@ -74,7 +74,7 @@ Funciona no OpenBot, Hermes, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Cl
 
 [![Adeus ManyChat? Prompt, SOUL e modelos para o Muse](imagens/adeus-manychat-muse-video-12.jpg)](adeus-manychat-muse-video-12)
 
-**O básico do ManyChat no seu Instagram, de graça, com o Muse (o agente de IA da Meta).** Quem comenta a palavra-chave recebe o material no Direct, o comentário ganha resposta e quem começa a seguir recebe boas-vindas. Vem com o prompt da automação, o SOUL do agente, 12 respostas rotativas, 3 modelos de boas-vindas, o PDF que o próprio Muse montou no vídeo e, de bônus, o SOUL de um agente de marketing para o seu Muse.
+**O básico do ManyChat no seu Instagram, de graça, com o Muse (o agente de IA da Meta).** Quem comenta a palavra-chave recebe o material no Direct, o comentário ganha resposta e quem começa a seguir recebe boas-vindas. Vem com o prompt da automação, o SOUL do agente, 12 respostas rotativas, 3 modelos de boas-vindas, o PDF que o próprio Muse montou no vídeo e, de bônus, o SOUL de um agente de marketing para o seu Muse. É o material da [aula no YouTube](https://youtu.be/hAS2HhXg2qA).
 
 - Pasta: [adeus-manychat-muse-video-12](adeus-manychat-muse-video-12)
 - Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/adeus-manychat-muse-video-12/LEIA-ME.md`

@@ -6,7 +6,9 @@
 
 Nesta pasta estão o prompt da automação, o SOUL detalhado do agente, os modelos de resposta e de boas-vindas, o PDF que o próprio Muse montou no vídeo e, de bônus, o **SOUL de um agente de marketing** para colocar no seu Muse.
 
-Feito por **Diego Ramos**, especialista em inteligência artificial e desenvolvedor de agentes, dono do canal [@diegorgo no YouTube](https://www.youtube.com/channel/UCHXHRdd6Sp3Cd7poovCBbew) e fundador da Klaus Agência, uma agência de marketing que opera com IA. É o material da aula "Adeus ManyChat? ManyChat × Muse".
+Feito por **Diego Ramos**, especialista em inteligência artificial e desenvolvedor de agentes, dono do canal [@diegorgo no YouTube](https://www.youtube.com/channel/UCHXHRdd6Sp3Cd7poovCBbew) e fundador da Klaus Agência, uma agência de marketing que opera com IA. É o material da [aula no YouTube](https://youtu.be/hAS2HhXg2qA).
+
+Aula completa: https://youtu.be/hAS2HhXg2qA
 
 ## Antes de trocar: a comparação honesta
 
