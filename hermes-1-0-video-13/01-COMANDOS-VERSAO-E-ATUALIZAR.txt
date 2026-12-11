@@ -1,0 +1,22 @@
+# Hermes Agent 1.0: ver a versão e atualizar
+# Rode no terminal onde o Hermes está instalado.
+# Na VPS da Hostinger: painel da VPS > App terminal (você já cai dentro do Hermes).
+# Copie só a linha do comando que precisar.
+
+# 1. Ver a versão do seu Hermes (na 1.0 aparece "Hermes Agent v1.0.0")
+hermes --version
+
+# 2. Ver se tem atualização
+hermes update --check
+
+# 3. Atualizar para a 1.0 (leva cerca de um minuto)
+hermes update
+
+# Na Hostinger, quem compra a VPS e escolhe o Hermes Agent no sistema operacional
+# (instalação em 1 clique) já recebe o Hermes na versão 1.0. Não precisa atualizar.
+#
+# Dica: nessa instalação o "hermes --version" mostra "Install method: docker".
+# Se um dia o "hermes update" avisar que a instalação é Docker, a versão nova vem
+# pela imagem: no terminal da VPS (fora do container), dentro da pasta do projeto
+# em /docker/ (o nome da pasta é o do seu projeto):
+#   docker compose pull && docker compose up -d

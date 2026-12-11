@@ -1,0 +1,18 @@
+# Ligar a sua assinatura do Claude (Pro ou Max) no Hermes, por OAuth
+# Rode no terminal da VPS (na Hostinger: painel da VPS > App terminal).
+# Use quando o Hermes responder com erro de crédito ou de provedor.
+
+# 1. Pedir a autorização da sua assinatura do Claude
+hermes auth add anthropic --type oauth
+
+# 2. Vai aparecer um link ("Open this link in your browser").
+#    Abra no navegador, faça o login na sua conta do Claude e autorize.
+#    Copie o código que aparece e cole no terminal ("Paste it below"), depois Enter.
+
+# 3. Conferir se ficou conectado (tem que aparecer a credencial "oauth" da anthropic)
+hermes auth list anthropic
+
+# 4. Feche o terminal, volte ao Hermes e confira em Settings > Providers & Keys:
+#    a Anthropic aparece ali. Depois mande um "olá" no chat para testar.
+#
+# O código de autorização é seu e vale uma vez: não mande para ninguém.

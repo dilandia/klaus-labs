@@ -79,6 +79,15 @@ Funciona no OpenBot, Hermes, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Cl
 - Pasta: [adeus-manychat-muse-video-12](adeus-manychat-muse-video-12)
 - Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/adeus-manychat-muse-video-12/LEIA-ME.md`
 
+### 8. Hermes Agent 1.0: liguei a VPS no meu computador
+
+[![Hermes Agent 1.0: comandos e passo a passo da aula](imagens/hermes-1-0-video-13.jpg)](hermes-1-0-video-13)
+
+**O Hermes saiu do beta, e agora o agente da VPS mexe no seu computador.** Os comandos para ver a versão e atualizar para a 1.0, o passo a passo para conectar o Hermes da VPS no app do seu PC (Remote machine) e liberar o acesso ao computador, os comandos para ligar a sua assinatura do Claude por OAuth e o resumo do que mudou na 1.0 (o mesmo agente no PC, na VPS e na nuvem, cerca de 15% menos token e a interface nova). É o material da [aula no YouTube](https://youtu.be/K_7TfiIfcAI).
+
+- Pasta: [hermes-1-0-video-13](hermes-1-0-video-13)
+- Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/hermes-1-0-video-13/LEIA-ME.md`
+
 ---
 
 ## Como usar com o seu agente (sem baixar nada)
