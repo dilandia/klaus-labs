@@ -1,0 +1,12 @@
+Crie o arquivo index.html nesta pasta: uma página simples para NOME_DO_NEGÓCIO.
+
+O que o negócio faz: DESCREVA_EM_UMA_FRASE
+Três serviços: SERVIÇO_1, SERVIÇO_2, SERVIÇO_3
+WhatsApp: 55DDDNÚMERO
+
+A página precisa ter:
+- título que diz o que o negócio faz e para quem
+- os três serviços, cada um com uma frase
+- botão que abre o WhatsApp
+
+Um arquivo só, em português com acentos corretos, que funcione bem no celular. Não invente depoimento, preço nem número. O que faltar, deixe marcado como A PREENCHER.

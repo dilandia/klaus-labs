@@ -88,6 +88,16 @@ Funciona no OpenBot, Hermes, Claude Code, Codex, Cursor, Gemini CLI, ChatGPT, Cl
 - Pasta: [hermes-1-0-video-13](hermes-1-0-video-13)
 - Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/hermes-1-0-video-13/LEIA-ME.md`
 
+### 9. OpenCode grátis: 11 I.A.s e o roteador
+
+[![OpenCode grátis: 11 opções de I.A. e o roteador](imagens/opencode-video-15.jpg)](opencode-video-15)
+
+**Acabou o limite da I.A.? Troque de modelo e continue na mesma conversa.** O guia vai da instalação à primeira página pronta: 11 opções grátis com o passo a passo de cada uma, qual usar para cada tarefa, o roteador que troca de I.A. sozinho e o que fazer quando dá erro. Vem com o comando do vídeo e um desafio pronto para colar. É o material da [aula no YouTube](https://youtu.be/4um4F305I1c).
+
+- Pasta: [opencode-video-15](opencode-video-15)
+- Guia passo a passo: https://klauslabs.com.br/guia/opencode/
+- Link para mandar ao seu agente: `https://raw.githubusercontent.com/dilandia/klaus-labs/main/opencode-video-15/LEIA-ME.md`
+
 ---
 
 ## Como usar com o seu agente (sem baixar nada)

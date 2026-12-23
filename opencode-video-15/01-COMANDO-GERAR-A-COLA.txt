@@ -1,0 +1,38 @@
+Crie o arquivo cola-rapida-opencode.html nesta pasta. É uma página em português do Brasil para iniciantes no Windows, sobre como usar o OpenCode de graça e continuar a mesma conversa quando a cota acabar.
+
+ANTES DE ESCREVER
+Abra o site oficial de cada serviço e confira os modelos grátis de hoje, o limite, se pede cartão e se usa os dados para treino. Não invente. O que não conseguir confirmar, marque como "Confira no site". Não peça, não leia e não grave nenhuma chave minha.
+
+TOPO DA PÁGINA
+Título: Cola Rápida: 11 APIs Grátis no OpenCode
+Subtítulo: só o necessário para abrir o site, gerar a chave e conectar, com a data de hoje.
+Caixa de comandos: /connect = conectar provedor | /models = escolher modelo | mesmo chat = troque o modelo e continue a conversa.
+Faixa "Acabou a cota?": Zen -> Google -> Kilo -> OpenRouter.
+
+FORMATO DE CADA CARTÃO
+Número, nome, tempo estimado, selo curto, botões com os links, até 3 passos numerados, comando do PowerShell com botão Copiar quando houver, linha "Modelos grátis" com os IDs exatos e uma caixa "Dica" com limite ou privacidade.
+
+OS 11 CARTÕES, NESTA ORDEM
+1. OpenCode Zen: https://opencode.ai/
+2. Google AI Studio: https://aistudio.google.com/apikey
+3. Kilo AI Gateway: https://kilo.ai/ (aceita a chave anonymous nos modelos grátis)
+4. OpenRouter: https://openrouter.ai/keys
+5. Requesty: https://www.requesty.ai/
+6. Z.ai: https://z.ai/model-api
+7. Cloudflare Workers AI: https://developers.cloudflare.com/workers-ai/
+8. Vaaya: https://vaaya.ai/free-llm-api
+9. NVIDIA NIM: https://build.nvidia.com/
+10. Groq: https://console.groq.com/keys
+11. CLōD: https://clod.io/
+Se um serviço não aparecer no /connect, mostre o bloco de provedor customizado para o opencode.jsonc, conforme https://opencode.ai/docs/providers/ .
+
+FINAL DA PÁGINA
+Bônus: FreeLLMAPI, https://github.com/tashfeenahmed/freellmapi , um roteador que roda no PC e troca de provedor quando um atinge o limite. Avise que é para estudo, não para produção.
+Teste da memória: 1) diga o seu nome; 2) troque de modelo em /models; 3) pergunte "Qual é o meu nome?".
+Segurança: não envie senha, CPF, dados bancários nem dados de clientes; nunca mostre sua chave na tela; modelos e cotas mudam.
+
+VISUAL
+Um único arquivo HTML, com CSS e JavaScript dentro e sem biblioteca externa. Uma coluna central, texto de 18px, comandos em caixa preta, botão Copiar que mostra "Copiado!". Links abrem em nova aba. Sem emojis.
+
+AO TERMINAR
+Confira se os 11 cartões estão na ordem, se os links e os botões Copiar funcionam e se a acentuação está correta. Depois me responda só com o caminho do arquivo e o que ficou como "Confira no site".
